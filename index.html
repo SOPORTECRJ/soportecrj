@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precios de Servicios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">Lista de Precios</h1>
+
+        <div class="mb-6">
+            <input type="text" id="buscador" placeholder="Buscar un servicio..." 
+                class="w-full p-3 rounded-lg border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="p-4 text-sm font-semibold uppercase">Servicio</th>
+                        <th class="p-4 text-sm font-semibold uppercase">Categoría</th>
+                        <th class="p-4 text-sm font-semibold uppercase">Precio</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cuerpo" class="divide-y divide-gray-200">
+                    <tr><td colspan="3" class="p-4 text-center">Cargando servicios...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">¿No encuentras un servicio? ¡Agrégalo!</h2>
+            <form id="form-servicio" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <input type="text" id="nombre" placeholder="Nombre del servicio" required class="p-2 border rounded">
+                <input type="text" id="categoria" placeholder="Categoría (Ej: Limpieza)" required class="p-2 border rounded">
+                <input type="number" id="precio" placeholder="Precio ($)" required class="p-2 border rounded">
+                <button type="submit" id="btn-enviar" class="md:col-span-3 bg-green-600 text-white font-bold p-3 rounded hover:bg-green-700 transition">
+                    Guardar Servicio
+                </button>
+            </form>
+            <p id="mensaje-exito" class="mt-4 text-green-600 font-medium hidden text-center">¡Servicio enviado con éxito! Recarga la página para ver cambios.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        const URL_API = "TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI"; 
+
+        const tablaCuerpo = document.getElementById('tabla-cuerpo');
+        const buscador = document.getElementById('buscador');
+        const formServicio = document.getElementById('form-servicio');
+        let servicios = [];
+
+        // Función para obtener datos de Google Sheets
+        async function cargarServicios() {
+            try {
+                const respuesta = await fetch(URL_API);
+                servicios = await respuesta.json();
+                renderizarTabla(servicios);
+            } catch (error) {
+                tablaCuerpo.innerHTML = `<tr><td colspan="3" class="p-4 text-red-500 text-center">Error al cargar datos.</td></tr>`;
+            }
+        }
+
+        // Función para pintar la tabla
+        function renderizarTabla(datos) {
+            tablaCuerpo.innerHTML = "";
+            if(datos.length === 0) {
+                tablaCuerpo.innerHTML = `<tr><td colspan="3" class="p-4 text-center">No se encontraron resultados.</td></tr>`;
+                return;
+            }
+            datos.forEach(s => {
+                const fila = `<tr>
+                    <td class="p-4 text-gray-700">${s.Servicio}</td>
+                    <td class="p-4 text-gray-500 text-sm italic">${s.Categoria}</td>
+                    <td class="p-4 font-bold text-blue-600">$${s.Precio}</td>
+                </tr>`;
+                tablaCuerpo.innerHTML += fila;
+            });
+        }
+
+        // Buscador en tiempo real
+        buscador.addEventListener('input', (e) => {
+            const termino = e.target.value.toLowerCase();
+            const filtrados = servicios.filter(s => 
+                s.Servicio.toLowerCase().includes(termino) || 
+                s.Categoria.toLowerCase().includes(termino)
+            );
+            renderizarTabla(filtrados);
+        });
+
+        // Enviar nuevo servicio
+        formServicio.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-enviar');
+            btn.disabled = true;
+            btn.innerText = "Enviando...";
+
+            const nuevo = {
+                servicio: document.getElementById('nombre').value,
+                categoria: document.getElementById('categoria').value,
+                precio: document.getElementById('precio').value
+            };
+
+            try {
+                await fetch(URL_API, {
+                    method: 'POST',
+                    mode: 'no-cors', // Necesario para Google Apps Script
+                    body: JSON.stringify(nuevo)
+                });
+                
+                document.getElementById('mensaje-exito').classList.remove('hidden');
+                formServicio.reset();
+                // Opcional: Recargar datos después de 2 segundos
+                setTimeout(() => location.reload(), 2000);
+            } catch (error) {
+                alert("Hubo un error al guardar.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Guardar Servicio";
+            }
+        });
+
+        // Iniciar
+        cargarServicios();
+    </script>
+</body>
+</html>
