@@ -250,4 +250,197 @@
     .hero-tagline {
       font-family: var(--font-mono);
       font-size: 0.9rem;
-      color: var
+      color: var(--accent-blue);
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .chip.orange {
+      color: #ffedd5;
+      background: var(--accent-orange-soft);
+      border-color: rgba(255, 85, 0, 0.35);
+    }
+
+    .meta-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meta-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-item .k {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item .v {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .meta-item a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .meta-item a:hover {
+      text-decoration: underline;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Secciones */
+    section.doc-section {
+      padding: 36px 0;
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .story-copy p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .story-copy strong {
+      color: var(--text-primary);
+    }
+
+    .collab-banner {
+      margin-top: 18px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(255, 85, 0, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .collab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(7, 11, 18, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .collab-banner h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .collab-banner p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Cinco Pilares */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(2
