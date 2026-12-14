@@ -3,839 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOPORTE C.R.J, C.A. | Dossier Corporativo &amp; Currículum Técnico</title>
-  <meta name="description" content="Dossier corporativo y currículum técnico de SOPORTE C.R.J, C.A. (soportecrj.com | 0412-902-0243) — Liderado por Roger Castillo. Microsoldadura, Cursos Gisin3/D3xD, Auditoría de Inventarios, Consultoría Fiscal y Parafiscal y Ventas." />
-
-  <!-- Tipografías: Inter y JetBrains Mono -->
+  <title>SOPORTE C.R.J, C.A. | Dossier Corporativo & Currículum Técnico</title>
+  <meta name="description" content="Dossier corporativo y currículum vitae de SOPORTE C.R.J, C.A. (fundada en 2015): microsoldadura a nivel de componente, cursos Gisin3/D3xD, auditoría y organización de inventarios, consultoría fiscal y parafiscal, ventas consultivas y alianza filial de programación." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS vía CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            industrial: {
-              950: '#0b1120',
-              900: '#0f172a',
-              850: '#162033',
-              800: '#1e293b',
-              700: '#334155',
-            },
-            electric: {
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-            },
-            emeraldbrand: {
-              400: '#10b981',
-              500: '#059669',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Fondo de cuadrícula técnica sutil */
-    .tech-grid-bg {
-      background-color: #0b1120;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-      background-size: 36px 36px;
+    :root {
+      --bg-base: #070b12;
+      --bg-surface: rgba(13, 20, 34, 0.86);
+      --bg-surface-strong: #0e1626;
+      --bg-elevated: rgba(20, 31, 51, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(255, 85, 0, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-orange: #ff5500;
+      --accent-orange-soft: rgba(255, 85, 0, 0.14);
+      --accent-blue: #38bdf8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.13);
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --max-w: 1120px;
     }
 
-    /* Estilos optimizados para exportación limpia a PDF / Impresión */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm 14mm;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-        font-size: 10pt !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .tech-grid-bg {
-        background: #ffffff !important;
-        background-image: none !important;
-      }
-
-      .print-card {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #0f172a !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-
-      .print-header-box {
-        background: #f8fafc !important;
-        border: 1.5px solid #0284c7 !important;
-        color: #0f172a !important;
-      }
-
-      .print-text-dark {
-        color: #0f172a !important;
-      }
-
-      .print-text-muted {
-        color: #334155 !important;
-      }
-
-      .print-accent {
-        color: #0284c7 !important;
-      }
-
-      .print-badge {
-        background: #f1f5f9 !important;
-        border: 1px solid #94a3b8 !important;
-        color: #0f172a !important;
-      }
-
-      .print-timeline-line {
-        border-color: #0284c7 !important;
-      }
-
-      a {
-        text-decoration: none !important;
-        color: #0284c7 !important;
-      }
-
-      section {
-        margin-bottom: 14pt !important;
-      }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  </style>
-</head>
-<body class="tech-grid-bg text-slate-100 font-sans antialiased selection:bg-electric-500 selection:text-white">
 
-  <!-- Barra de navegación superior y controles rápidos (Oculta en impresión) -->
-  <header class="no-print sticky top-0 z-40 border-b border-slate-800/80 bg-industrial-950/85 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-electric-400 to-blue-600 flex items-center justify-center text-industrial-950 font-mono font-bold text-sm shadow-lg shadow-electric-500/20">
-          CRJ
-        </div>
-        <div>
-          <span class="font-bold tracking-tight text-white text-sm sm:text-base block leading-none">SOPORTE C.R.J, C.A.</span>
-          <span class="font-mono text-[11px] text-electric-400 tracking-wider uppercase">Dossier Corporativo</span>
-        </div>
-      </div>
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
-        <a href="#perfil" class="hover:text-electric-400 transition-colors">Perfil Ejecutivo</a>
-        <a href="#especializacion" class="hover:text-electric-400 transition-colors">Servicios &amp; Modelo</a>
-        <a href="#trayectoria" class="hover:text-electric-400 transition-colors">Casos &amp; Auditorías</a>
-        <a href="#stack" class="hover:text-electric-400 transition-colors">Ecosistema Técnico</a>
-      </nav>
+    /* Fondos de scrollytelling vinculados al scroll */
+    .scroll-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(255, 85, 0, 0.12), transparent 36%),
+        radial-gradient(circle at 15% 78%, rgba(56, 189, 248, 0.11), transparent 40%),
+        linear-gradient(180deg, #070b12 0%, #09101c 50%, #060910 100%);
+    }
 
-      <div class="flex items-center gap-2.5">
-        <button
-          id="copyLinkBtn"
-          type="button"
-          class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 bg-industrial-850 hover:bg-industrial-800 text-xs font-medium text-slate-200 transition-all cursor-pointer"
-          title="Copiar enlace del dossier"
-        >
-          <svg class="w-3.5 h-3.5 text-electric-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-          <span id="copyBtnText">Copiar URL</span>
-        </button>
+    .scene-layer {
+      position: absolute;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      will-change: transform, opacity;
+    }
 
-        <button
-          id="printPdfBtn"
-          type="button"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-electric-500 hover:bg-electric-400 text-industrial-950 font-semibold text-xs sm:text-sm shadow-lg shadow-electric-500/25 transition-all cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-          <span>Imprimir / Guardar PDF</span>
-        </button>
-      </div>
-    </div>
-  </header>
+    .scene-layer.is-active {
+      opacity: 1;
+    }
 
-  <!-- Notificación Toast no intrusiva -->
-  <div id="toastNotification" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-industrial-800 border border-electric-500/50 text-slate-100 text-xs font-medium shadow-2xl">
-    <span class="w-2 h-2 rounded-full bg-electric-400"></span>
-    <span id="toastMessage">Acción completada</span>
-  </div>
+    .scene-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
-  <!-- Contenedor Principal del Currículum Corporativo -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 sm:space-y-14">
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
 
-    <!-- 1. ENCABEZADO / PERFIL CORPORATIVO -->
-    <section id="perfil" class="print-header-box relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-industrial-900 via-industrial-850 to-industrial-900 p-6 sm:p-10 shadow-2xl">
-      <!-- Decoración técnica sutil -->
-      <div class="no-print absolute -top-24 -right-24 w-72 h-72 rounded-full bg-electric-500/10 blur-3xl pointer-events-none"></div>
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-      <div class="relative z-10 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-        <div class="space-y-4 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="print-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-electric-500/10 border border-electric-400/30 font-mono text-xs font-semibold text-electric-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-electric-400"></span>
-              FUNDADA EN 2015 · EXP. 224-34150 · TOMO 401-A · DOC. 33
-            </span>
-            <span class="print-badge inline-flex items-center px-3 py-1 rounded-full bg-emeraldbrand-400/10 border border-emeraldbrand-400/30 font-mono text-xs font-medium text-emeraldbrand-400">
-              VENEZUELA · +10 AÑOS DE OPERACIÓN
-            </span>
-          </div>
+    /* Navegación superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 18, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-          <div>
-            <h1 class="print-text-dark text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-              SOPORTE C.R.J, C.A.
-            </h1>
-            <p class="print-accent mt-2 text-base sm:text-lg font-medium text-electric-400">
-              Microsoldadura, Capacitación ERP, Auditoría de Inventarios, Consultoría Fiscal/Parafiscal &amp; Ventas
-            </p>
-          </div>
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-          <!-- Liderazgo técnico -->
-          <div class="print-card flex items-center gap-3.5 p-3.5 rounded-xl bg-industrial-950/75 border border-slate-800/90 max-w-2xl">
-            <div class="w-10 h-10 rounded-lg bg-electric-500/15 border border-electric-400/30 flex items-center justify-center shrink-0 font-mono font-bold text-electric-400 text-sm">
-              RC
-            </div>
-            <div>
-              <p class="print-text-dark text-sm font-bold text-white">
-                Roger Castillo — Dirección Ejecutiva y Especialista Técnico
-              </p>
-              <p class="print-text-muted text-xs text-slate-400">
-                Microsoldadura de Placas Madre · Cursos Gisin3 / D3xD · Auditoría TI e Inventarios · Consultoría Fiscal y Parafiscal
-              </p>
-            </div>
-          </div>
-        </div>
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
 
-        <!-- Tarjeta de enlaces y canales directos -->
-        <div class="print-card flex flex-col justify-between gap-3.5 p-5 rounded-xl bg-industrial-950/85 border border-slate-800 lg:w-76 shrink-0">
-          <div class="space-y-2.5">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-slate-400 font-semibold">
-              Contacto &amp; Canales Oficiales
-            </p>
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
 
-            <a
-              href="https://wa.me/584129020243"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-emeraldbrand-400/10 hover:bg-emeraldbrand-400/20 border border-emeraldbrand-400/30 transition-colors group"
-            >
-              <span class="flex items-center gap-2.5 text-xs font-mono font-semibold text-emeraldbrand-400">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                0412-902-0243 (Tel / WA)
-              </span>
-              <span class="no-print text-emeraldbrand-400 text-xs">↗</span>
-            </a>
+    .brand-wordmark .top-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
 
-            <a
-              href="https://www.soportecrj.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-industrial-800/80 hover:bg-industrial-800 border border-slate-700/80 transition-colors group"
-            >
-              <span class="flex items-center gap-2.5 text-xs font-mono text-slate-200 group-hover:text-electric-400">
-                <svg class="w-4 h-4 text-electric-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                </svg>
-                www.soportecrj.com
-              </span>
-              <span class="no-print text-slate-500 group-hover:text-electric-400 text-xs">↗</span>
-            </a>
+    .brand-wordmark .crj-mark {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+    }
 
-            <a
-              href="https://github.com/SOPORTECRJ"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-industrial-800/80 hover:bg-industrial-800 border border-slate-700/80 transition-colors group"
-            >
-              <span class="flex items-center gap-2.5 text-xs font-mono text-slate-200 group-hover:text-electric-400">
-                <svg class="w-4 h-4 text-electric-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                </svg>
-                github.com/SOPORTECRJ
-              </span>
-              <span class="no-print text-slate-500 group-hover:text-electric-400 text-xs">↗</span>
-            </a>
-          </div>
+    .brand-wordmark .crj-mark span {
+      color: var(--accent-orange);
+    }
 
-          <div class="pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-            <span class="text-slate-400">Venezuela</span>
-            <span class="print-accent font-mono font-semibold text-emeraldbrand-400 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emeraldbrand-400"></span>
-              Operativo · Proyectos &amp; Soporte
-            </span>
-          </div>
-        </div>
-      </div>
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-      <!-- Perfil Corporativo & Storytelling -->
-      <div class="mt-8 pt-6 border-t border-slate-800/80 space-y-4">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-electric-400 font-semibold">
-          01 // Perfil Corporativo &amp; Storytelling
-        </h2>
-        <p class="print-text-muted text-sm sm:text-base text-slate-300 leading-relaxed">
-          Constituida en Venezuela en 2015 (<strong class="print-text-dark text-white font-semibold">Expediente 224-34150, Tomo 401-A, Documento 33</strong>) y liderada por <strong class="print-text-dark text-white font-semibold">Roger Castillo</strong>, <strong class="print-text-dark text-white font-semibold">SOPORTE C.R.J, C.A.</strong> une tres mundos que en la operación comercial diaria dependen el uno del otro: la precisión del <strong class="print-text-dark text-white font-semibold">banco de microsoldadura</strong> para rescatar equipos críticos, el <strong class="print-text-dark text-white font-semibold">orden administrativo, fiscal y de inventarios</strong> en el punto de venta (<strong class="print-text-dark text-white font-semibold">Gisin3 / Sistemas D3xD</strong>), y la <strong class="print-text-dark text-white font-semibold">capacitación práctica</strong> para que cada equipo de trabajo domine su operación sin cuellos de botella.
-        </p>
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
 
-        <!-- Alianza Tecnológica con Empresa Filial -->
-        <div class="print-card rounded-xl border border-electric-500/35 bg-electric-500/5 p-4 flex flex-col sm:flex-row sm:items-center gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-electric-500/15 border border-electric-400/30 flex items-center justify-center text-electric-400 shrink-0 font-mono text-xs font-bold">
-            &lt;/&gt;
-          </div>
-          <div class="text-xs sm:text-sm text-slate-300 print-text-muted leading-relaxed">
-            <strong class="print-text-dark text-white font-semibold">Alianza Tecnológica con Empresa Filial:</strong> Los desarrollos de programación a medida, aplicaciones web y automatizaciones avanzadas se ejecutan a través de nuestra <strong class="print-accent text-electric-400 font-semibold">empresa filial aliada especializada</strong>. Esta estructura permite a SOPORTE C.R.J, C.A. concentrar el 100% de su capacidad directa en diagnóstico hardware, capacitación ERP, ordenamiento operativo/inventario, consultoría fiscal/parafiscal y atención comercial.
-          </div>
-        </div>
-      </div>
-    </section>
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
 
-    <!-- 2. ÁREAS DE ESPECIALIZACIÓN DIRECTA (5 PILARES) -->
-    <section id="especializacion" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-electric-400 font-semibold">
-            02 // Operación Directa &amp; Alianza Filial
-          </span>
-          <h2 class="print-text-dark text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
-            Áreas de Especialización Directa
-          </h2>
-        </div>
-        <p class="print-text-muted font-mono text-xs text-slate-400">
-          5 Pilares Operativos + Filial de Desarrollo
-        </p>
-      </div>
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ff5500, #ea580c);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 85, 0, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Pilar 1: Microsoldadura -->
-        <article class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5 hover:border-electric-500/50 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <div class="w-10 h-10 rounded-xl bg-electric-500/10 border border-electric-400/25 flex items-center justify-center text-electric-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] text-electric-400 font-semibold">PILAR 01 · HARDWARE</span>
-            </div>
-            <h3 class="print-text-dark text-base sm:text-lg font-bold text-white mb-2">
-              Microsoldadura y Diagnóstico Electrónico
-            </h3>
-            <p class="print-text-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Reparación a nivel de componente en placas madre de portátiles (<strong class="print-text-dark text-white font-medium">Samsung BA41-02291A, Dell Latitude 3150, HP Victus, Lenovo IdeaPad S340-15IWL, HP EliteBook 840 G6</strong>) mediante esquemáticos y <em class="italic">boardviews</em>, inyección de voltaje con fuente de laboratorio, detección térmica con alcohol absoluto, programación/lectura <strong class="print-text-dark text-white font-medium">BIOS/EC</strong> y recuperación desde placas donantes.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-slate-700/70 flex flex-wrap gap-1.5">
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Esquemáticos</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">BIOS / EC</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Inyección Voltaje</span>
-          </div>
-        </article>
+    .btn-print:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255, 85, 0, 0.4);
+    }
 
-        <!-- Pilar 2: Cursos y Capacitación ERP -->
-        <article class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5 hover:border-electric-500/50 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <div class="w-10 h-10 rounded-xl bg-electric-500/10 border border-electric-400/25 flex items-center justify-center text-electric-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] text-electric-400 font-semibold">PILAR 02 · FORMACIÓN</span>
-            </div>
-            <h3 class="print-text-dark text-base sm:text-lg font-bold text-white mb-2">
-              Cursos y Capacitación Operativa Gisin3 &amp; D3xD
-            </h3>
-            <p class="print-text-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Entrenamiento especializado para equipos administrativos, almacén y caja en <strong class="print-text-dark text-white font-medium">Gisin3 y Sistemas D3xD</strong>: creación de productos simples y compuestos, control de materias primas, estructuración de <strong class="print-text-dark text-white font-medium">recetas para restaurantes</strong>, facturación multimoneda y cierre/flujo de caja.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-slate-700/70 flex flex-wrap gap-1.5">
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Gisin3 / D3xD</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Recetas &amp; Compuestos</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Flujo de Caja</span>
-          </div>
-        </article>
+    /* Encabezado / Hero */
+    .hero {
+      padding: 64px 0 40px;
+    }
 
-        <!-- Pilar 3: Auditoría y Organización de Inventarios -->
-        <article class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5 hover:border-electric-500/50 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <div class="w-10 h-10 rounded-xl bg-electric-500/10 border border-electric-400/25 flex items-center justify-center text-electric-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] text-electric-400 font-semibold">PILAR 03 · AUDITORÍA</span>
-            </div>
-            <h3 class="print-text-dark text-base sm:text-lg font-bold text-white mb-2">
-              Auditoría, Organización y Catálogos SQL
-            </h3>
-            <p class="print-text-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Levantamiento físico y digital, depuración de bases de datos, consolidación de listas de precios (PDF, Excel, imágenes/<em class="italic">flyers</em>) hacia plantillas y tablas SQL (<code class="font-mono text-[11px] text-electric-400">w_products, w_departa, w_customers, w_pedidos</code>), y auditorías integrales de <strong class="print-text-dark text-white font-medium">POS, redes, CCTV y UPS</strong>.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-slate-700/70 flex flex-wrap gap-1.5">
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Inventarios</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Tablas SQL</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Redes / CCTV / UPS</span>
-          </div>
-        </article>
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
 
-        <!-- Pilar 4: Consultoría de Servicios Fiscales y Parafiscales -->
-        <article class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5 hover:border-emeraldbrand-400/50 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <div class="w-10 h-10 rounded-xl bg-emeraldbrand-400/10 border border-emeraldbrand-400/25 flex items-center justify-center text-emeraldbrand-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] text-emeraldbrand-400 font-semibold">PILAR 04 · CUMPLIMIENTO</span>
-            </div>
-            <h3 class="print-text-dark text-base sm:text-lg font-bold text-white mb-2">
-              Consultoría de Servicios Fiscales y Parafiscales
-            </h3>
-            <p class="print-text-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Asesoría en cumplimiento tributario y operativo para comercios: configuración e integración de <strong class="print-text-dark text-white font-medium">impresoras fiscales (COM/DLL con el ERP)</strong>, auditoría de reportes Z/X, validación de libros de compras y ventas, y orientación sobre obligaciones fiscales y <strong class="print-text-dark text-white font-medium">aportes parafiscales</strong> vinculados a operación y nómina.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-slate-700/70 flex flex-wrap gap-1.5">
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Fiscal COM/DLL</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Reportes Z/X &amp; Libros</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Parafiscales</span>
-          </div>
-        </article>
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        <!-- Pilar 5: Ventas Consultivas & Cashea -->
-        <article class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5 hover:border-emeraldbrand-400/50 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <div class="w-10 h-10 rounded-xl bg-emeraldbrand-400/10 border border-emeraldbrand-400/25 flex items-center justify-center text-emeraldbrand-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] text-emeraldbrand-400 font-semibold">PILAR 05 · COMERCIAL</span>
-            </div>
-            <h3 class="print-text-dark text-base sm:text-lg font-bold text-white mb-2">
-              Ventas Consultivas, Equipamiento &amp; Cashea
-            </h3>
-            <p class="print-text-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Suministro de soluciones tecnológicas, equipos de punto de venta, impresoras fiscales, hardware de cómputo y licenciamiento/implementación ERP con esquemas flexibles de pago en <strong class="print-text-dark text-white font-medium">divisas, Bolívares</strong> y financiamiento en <strong class="print-text-dark text-white font-medium">cuotas sin interés mediante Cashea</strong>.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-slate-700/70 flex flex-wrap gap-1.5">
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Equipos POS</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Divisas &amp; Bs.</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-900 border border-slate-700 font-mono text-[10px] text-slate-300">Cuotas Cashea</span>
-          </div>
-        </article>
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      box-shadow: 0 0 10px var(--accent-orange);
+    }
 
-        <!-- Bloque 6: Alianza Filial de Desarrollo -->
-        <article class="print-card rounded-2xl border border-electric-500/40 bg-gradient-to-br from-industrial-800 to-industrial-900 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3.5">
-              <div class="w-10 h-10 rounded-xl bg-electric-500/15 border border-electric-400/35 flex items-center justify-center text-electric-400 font-mono text-xs font-bold">
-                &lt;/&gt;
-              </div>
-              <span class="font-mono text-[11px] text-electric-400 font-semibold">EMPRESA FILIAL ALIADA</span>
-            </div>
-            <h3 class="print-text-dark text-base sm:text-lg font-bold text-white mb-2">
-              Programación a Medida y Automatización Web
-            </h3>
-            <p class="print-text-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Ejecutado de forma tercerizada a través de nuestra <strong class="print-text-dark text-white font-medium">empresa filial de desarrollo</strong>: cotizadores automatizados en <strong class="print-text-dark text-white font-medium">Google Apps Script / Drive</strong>, catálogos web en <strong class="print-text-dark text-white font-medium">GitHub Pages</strong>, scripts de extracción de datos e integraciones a medida bajo levantamiento funcional de CRJ.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-slate-700/70 flex flex-wrap gap-1.5">
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-950 border border-electric-500/30 font-mono text-[10px] text-electric-400">Apps Script</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-950 border border-electric-500/30 font-mono text-[10px] text-electric-400">GitHub Pages</span>
-            <span class="print-badge px-2 py-0.5 rounded bg-industrial-950 border border-electric-500/30 font-mono text-[10px] text-electric-400">Desarrollo Filial</span>
-          </div>
-        </article>
-      </div>
-    </section>
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
 
-    <!-- 3. TRAYECTORIA Y CASOS DOCUMENTADOS (TIMELINE TÉCNICO) -->
-    <section id="trayectoria" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-800 pb-4">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-electric-400 font-semibold">
-            03 // Evidencia Operativa &amp; Trayectoria
-          </span>
-          <h2 class="print-text-dark text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
-            Trayectoria y Casos Documentados
-          </h2>
-        </div>
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
 
-        <!-- Filtro interactivo de categoría (oculto en impresión) -->
-        <div class="no-print flex flex-wrap gap-1.5" role="group" aria-label="Filtrar casos documentados">
-          <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-electric-500 text-industrial-950 transition-colors cursor-pointer">
-            Todos (5)
-          </button>
-          <button type="button" data-filter="micro" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-industrial-800 text-slate-300 hover:bg-industrial-700 border border-slate-700 transition-colors cursor-pointer">
-            Microsoldadura
-          </button>
-          <button type="button" data-filter="invpos" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-industrial-800 text-slate-300 hover:bg-industrial-700 border border-slate-700 transition-colors cursor-pointer">
-            Inventarios &amp; POS
-          </button>
-          <button type="button" data-filter="fiscalcap" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-industrial-800 text-slate-300 hover:bg-industrial-700 border border-slate-700 transition-colors cursor-pointer">
-            Fiscal &amp; Capacitación
-          </button>
-        </div>
-      </div>
+    h1 .accent {
+      color: var(--accent-orange);
+    }
 
-      <div class="relative pl-6 sm:pl-8 border-l-2 border-electric-500/40 print-timeline-line space-y-6">
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--accent-blue);
+      margin-bottom: 16px;
+    }
 
-        <!-- Caso 1: Auditoría Mowisa -->
-        <article data-category="invpos" class="project-item print-card relative rounded-2xl border border-slate-800 bg-industrial-800/75 p-6 shadow-lg">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-electric-400 ring-4 ring-industrial-950"></span>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="print-badge inline-flex items-center px-2.5 py-0.5 rounded-md bg-electric-500/15 border border-electric-400/30 font-mono text-xs font-semibold text-electric-400">
-              NOVIEMBRE 2026
-            </span>
-            <span class="font-mono text-xs text-slate-400">INVENTARIOS &amp; POS · AUDITORÍA INTEGRAL</span>
-          </div>
-          <h3 class="print-text-dark text-lg sm:text-xl font-bold text-white mb-2">
-            Auditoría Integral POS, Red, CCTV y Respaldo Eléctrico/UPS — Inversiones Mowisa 2022 C.A.
-          </h3>
-          <p class="print-text-muted text-sm text-slate-300 leading-relaxed">
-            Levantamiento técnico en sitio de topología de red, cableado estructurado, respaldo eléctrico/UPS, sistema de videovigilancia CCTV y estaciones de punto de venta <strong class="print-text-dark text-white font-medium">D3xD</strong>. Diagnóstico de integridad transaccional y continuidad operativa con entrega de informe ejecutivo estructurado.
-          </p>
-        </article>
+    .hero-lead {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
 
-        <!-- Caso 2: Normalización Masiva de Catálogos SQL -->
-        <article data-category="invpos" class="project-item print-card relative rounded-2xl border border-slate-800 bg-industrial-800/75 p-6 shadow-lg">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-electric-400 ring-4 ring-industrial-950"></span>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="print-badge inline-flex items-center px-2.5 py-0.5 rounded-md bg-electric-500/15 border border-electric-400/30 font-mono text-xs font-semibold text-electric-400">
-              2026 · OPERACIÓN CONTINUA
-            </span>
-            <span class="font-mono text-xs text-slate-400">INVENTARIOS &amp; POS · NORMALIZACIÓN SQL</span>
-          </div>
-          <h3 class="print-text-dark text-lg sm:text-xl font-bold text-white mb-2">
-            Normalización Masiva de Catálogos e Importación SQL para D3xD y Gisin3
-          </h3>
-          <p class="print-text-muted text-sm text-slate-300 leading-relaxed">
-            Levantamiento físico y depuración de inventarios comerciales, consolidación de listas de precios de proveedores desde PDF, Excel e imágenes/<em class="italic">flyers</em> (coordinando herramientas de automatización con nuestra empresa filial) y carga estructurada hacia tablas SQL (<code class="font-mono text-xs text-electric-400">w_products, w_departa, w_customers, w_pedidos</code>) con precios en divisas, Bolívares y cuotas Cashea.
-          </p>
-        </article>
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        <!-- Caso 3: Capacitación en Recetas y Productos Compuestos D3xD -->
-        <article data-category="fiscalcap" class="project-item print-card relative rounded-2xl border border-slate-800 bg-industrial-800/75 p-6 shadow-lg">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-emeraldbrand-400 ring-4 ring-industrial-950"></span>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="print-badge inline-flex items-center px-2.5 py-0.5 rounded-md bg-emeraldbrand-400/15 border border-emeraldbrand-400/30 font-mono text-xs font-semibold text-emeraldbrand-400">
-              FORMACIÓN OPERATIVA
-            </span>
-            <span class="font-mono text-xs text-slate-400">FISCAL &amp; CAPACITACIÓN · ERP D3XD / GISIN3</span>
-          </div>
-          <h3 class="print-text-dark text-lg sm:text-xl font-bold text-white mb-2">
-            Capacitación en Recetas, Productos Compuestos y Flujo de Caja D3xD / Gisin3
-          </h3>
-          <p class="print-text-muted text-sm text-slate-300 leading-relaxed">
-            Programas de capacitación práctica dirigidos a comercios y restaurantes para el dominio integral de <strong class="print-text-dark text-white font-medium">Sistemas D3xD y Gisin3</strong>: configuración de productos simples y compuestos, descuento automático de materias primas mediante recetas, control de costos y arqueo de caja multimoneda.
-          </p>
-        </article>
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
 
-        <!-- Caso 4: Integración y Puesta a Punto Fiscal / Parafiscal -->
-        <article data-category="fiscalcap" class="project-item print-card relative rounded-2xl border border-slate-800 bg-industrial-800/75 p-6 shadow-lg">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-emeraldbrand-400 ring-4 ring-industrial-950"></span>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="print-badge inline-flex items-center px-2.5 py-0.5 rounded-md bg-emeraldbrand-400/15 border border-emeraldbrand-400/30 font-mono text-xs font-semibold text-emeraldbrand-400">
-              CUMPLIMIENTO TRIBUTARIO &amp; POS
-            </span>
-            <span class="font-mono text-xs text-slate-400">FISCAL &amp; CAPACITACIÓN · COM/DLL &amp; LIBROS</span>
-          </div>
-          <h3 class="print-text-dark text-lg sm:text-xl font-bold text-white mb-2">
-            Integración y Puesta a Punto Fiscal y Parafiscal en Comercios
-          </h3>
-          <p class="print-text-muted text-sm text-slate-300 leading-relaxed">
-            Puesta en marcha e integración de impresoras fiscales vía <strong class="print-text-dark text-white font-medium">COM/DLL</strong> con el sistema administrativo, validación de emisión de reportes Z/X, cuadre de libros de compras y ventas y consultoría operativa sobre cumplimiento de obligaciones fiscales y aportes parafiscales.
-          </p>
-        </article>
+    .chip.orange {
+      color: #ffedd5;
+      background: var(--accent-orange-soft);
+      border-color: rgba(255, 85, 0, 0.35);
+    }
 
-        <!-- Caso 5: Diagnóstico y Reparación a Nivel de Componente en Placas Madre -->
-        <article data-category="micro" class="project-item print-card relative rounded-2xl border border-slate-800 bg-industrial-800/75 p-6 shadow-lg">
-          <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-electric-400 ring-4 ring-industrial-950"></span>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="print-badge inline-flex items-center px-2.5 py-0.5 rounded-md bg-electric-500/15 border border-electric-400/30 font-mono text-xs font-semibold text-electric-400">
-              LABORATORIO DE HARDWARE
-            </span>
-            <span class="font-mono text-xs text-slate-400">MICROSOLDADURA · PLACAS MADRE PORTÁTILES</span>
-          </div>
-          <h3 class="print-text-dark text-lg sm:text-xl font-bold text-white mb-2">
-            Diagnóstico y Reparación a Nivel de Componente en Placas Madre de Portátiles
-          </h3>
-          <p class="print-text-muted text-sm text-slate-300 leading-relaxed">
-            Resolución de cortocircuitos, fallas de encendido y corrupción de firmware en placas madre (<strong class="print-text-dark text-white font-medium">Samsung BA41-02291A, Dell Latitude 3150, HP Victus, Lenovo IdeaPad S340-15IWL y HP EliteBook 840 G6</strong>) aplicando lectura de esquemáticos y <em class="italic">boardviews</em>, inyección de voltaje controlado con fuente de laboratorio, detección térmica con alcohol absoluto, programación de <strong class="print-text-dark text-white font-medium">BIOS/EC</strong> y aprovechamiento de placas donantes.
-          </p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- 4. STACK TÉCNICO Y HERRAMIENTAS DE TRABAJO -->
-    <section id="stack" class="space-y-6">
-      <div class="border-b border-slate-800 pb-4">
-        <span class="font-mono text-xs uppercase tracking-widest text-electric-400 font-semibold">
-          04 // Equipamiento, Normativa &amp; Herramientas
-        </span>
-        <h2 class="print-text-dark text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
-          Ecosistema Técnico, Fiscal y Operativo
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Categoría 1 -->
-        <div class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5">
-          <div class="flex items-center gap-2 mb-3.5">
-            <span class="w-2 h-2 rounded-full bg-electric-400"></span>
-            <h3 class="print-text-dark font-mono text-xs font-bold uppercase tracking-wider text-white">
-              Microsoldadura &amp; Lab
-            </h3>
-          </div>
-          <ul class="print-text-muted space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> Esquemáticos &amp; Boardviews
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> Fuente Lab &amp; Alcohol Absoluto
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> Programación BIOS / EC
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> Microsoldadura &amp; Placas Donantes
-            </li>
-          </ul>
-        </div>
-
-        <!-- Categoría 2 -->
-        <div class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5">
-          <div class="flex items-center gap-2 mb-3.5">
-            <span class="w-2 h-2 rounded-full bg-electric-400"></span>
-            <h3 class="print-text-dark font-mono text-xs font-bold uppercase tracking-wider text-white">
-              Cursos &amp; Inventarios SQL
-            </h3>
-          </div>
-          <ul class="print-text-muted space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> Cursos Gisin3 &amp; Sistemas D3xD
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> Recetas &amp; Productos Compuestos
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> SQL (<span class="text-xs">w_products, w_departa, w_customers, w_pedidos</span>)
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-electric-400">›</span> Auditorías Redes, CCTV &amp; UPS
-            </li>
-          </ul>
-        </div>
-
-        <!-- Categoría 3 -->
-        <div class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5">
-          <div class="flex items-center gap-2 mb-3.5">
-            <span class="w-2 h-2 rounded-full bg-emeraldbrand-400"></span>
-            <h3 class="print-text-dark font-mono text-xs font-bold uppercase tracking-wider text-white">
-              Fiscal &amp; Parafiscal
-            </h3>
-          </div>
-          <ul class="print-text-muted space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> Impresoras Fiscales (COM/DLL)
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> Reportes Z / X &amp; Auditoría POS
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> Libros de Compras y Ventas
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> Obligaciones &amp; Parafiscales
-            </li>
-          </ul>
-        </div>
-
-        <!-- Categoría 4 -->
-        <div class="print-card rounded-2xl border border-slate-800 bg-industrial-800/75 p-5">
-          <div class="flex items-center gap-2 mb-3.5">
-            <span class="w-2 h-2 rounded-full bg-emeraldbrand-400"></span>
-            <h3 class="print-text-dark font-mono text-xs font-bold uppercase tracking-wider text-white">
-              Ventas &amp; Filial Desarrollo
-            </h3>
-          </div>
-          <ul class="print-text-muted space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> Equipos POS, Hardware &amp; ERP
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> Divisas, Bs. &amp; Cuotas Cashea
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> Apps Script / Drive (vía Filial)
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="text-emeraldbrand-400">›</span> GitHub Pages &amp; Web (vía Filial)
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 5. PIE DE PÁGINA / CONTACTO PROFESIONAL -->
-  <footer class="border-t border-slate-800/90 bg-industrial-950/95 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div class="space-y-1">
-        <p class="print-text-dark font-bold text-white text-base">
-          SOPORTE C.R.J, C.A. <span class="font-mono text-xs text-electric-400 font-normal ml-1">· Fundada en 2015 · Exp. 224-34150 · Tomo 401-A · Doc. 33</span>
-        </p>
-        <p class="print-text-muted text-xs text-slate-400">
-          Roger Castillo — Microsoldadura, Cursos Gisin3/D3xD, Auditoría de Inventarios, Consultoría Fiscal y Parafiscal, Ventas &amp; Filial de Desarrollo.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-        <a
-          href="https://wa.me/584129020243"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="print-badge px-3.5 py-2 rounded-lg bg-emeraldbrand-400/10 hover:bg-emeraldbrand-400/20 border border-emeraldbrand-400/30 text-emeraldbrand-400 font-semibold transition-colors"
-        >
-          0412-902-0243
-        </a>
-        <a
-          href="https://www.soportecrj.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="print-badge px-3.5 py-2 rounded-lg bg-industrial-800 hover:bg-industrial-700 border border-slate-700 text-electric-400 transition-colors"
-        >
-          www.soportecrj.com
-        </a>
-        <a
-          href="https://github.com/SOPORTECRJ"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="print-badge px-3.5 py-2 rounded-lg bg-industrial-800 hover:bg-industrial-700 border border-slate-700 text-slate-200 hover:text-electric-400 transition-colors"
-        >
-          github.com/SOPORTECRJ
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Lógica de interacción: Impresión PDF, Copia de enlace y Filtrado de proyectos -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Exportar / Imprimir a PDF limpio
-      const printBtn = document.getElementById('printPdfBtn');
-      if (printBtn) {
-        printBtn.addEventListener('click', () => {
-          // Asegurar que todos los proyectos estén visibles antes de imprimir
-          document.querySelectorAll('.project-item').forEach(item => {
-            item.classList.remove('hidden');
-          });
-          window.print();
-        });
-      }
-
-      // 2. Notificación Toast reutilizable
-      const toastEl = document.getElementById('toastNotification');
-      const toastMsg = document.getElementById('toastMessage');
-      let toastTimer = null;
-
-      function showToast(message) {
-        if (!toastEl || !toastMsg) return;
-        toastMsg.textContent = message;
-        toastEl.classList.remove('hidden');
-        toastEl.classList.add('flex');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.add('hidden');
-          toastEl.classList.remove('flex');
-        }, 2800);
-      }
-
-      // 3. Copiar URL al portapapeles usando método compatible con iFrames
-      const copyBtn = document.getElementById('copyLinkBtn');
-      const copyBtnText = document.getElementById('copyBtnText');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          const urlToCopy = window.location.href.startsWith('http')
-            ? window.location.href
-            : 'https://www.soportecrj.com';
-
-          const tempInput = document.createElement('input');
-          tempInput.value = urlToCopy;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          try {
-            document.execCommand('copy');
-            if (copyBtnText) copyBtnText.textContent = '¡Copiado!';
-            showToast('Enlace del dossier copiado al portapapeles');
-            setTimeout(() => {
-              if (copyBtnText) copyBtnText.textContent = 'Copiar URL';
-            }, 2200);
-          } catch (err) {
-            showToast('No se pudo copiar automáticamente');
-          } finally {
-            document.body.removeChild(tempInput);
-          }
-        });
-      }
-
-      // 4. Filtro interactivo de Casos de Éxito y Proyectos
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const projectItems = document.querySelectorAll('.project-item');
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const selected = btn.getAttribute('data-filter');
-
-          // Actualizar estado visual de los botones
-          filterBtns.forEach(b => {
-            b.classList.remove('bg-electric-500', 'text-industrial-950');
-            b.classList.add('bg-industrial-800', 'text-slate-300', 'border', 'border-slate-700');
-          });
-          btn.classList.remove('bg-industrial-800', 'text-slate-300', 'border', 'border-slate-700');
-          btn.classList.add('bg-electric-500', 'text-industrial-950');
-
-          // Mostrar / ocultar tarjetas según categoría
-          projectItems.forEach(item => {
-            const category = item.getAttribute('data-category');
-            if (selected === 'all' || category === selected) {
-              item.classList.remove('hidden');
-            } else {
-              item.classList.add('hidden');
-            }
-          });
-        });
-      });
-    });
-  </script>
-</body>
-</html>
+    .meta-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--
