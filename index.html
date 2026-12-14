@@ -443,4 +443,949 @@
     /* Cinco Pilares */
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(2
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      background: var(--accent-orange-soft);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .pillar-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .pillar-list li {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .pillar-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    /* Filtros y Casos Documentados */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .filter-btn.is-selected {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .case-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .case-card.is-hidden {
+      display: none;
+    }
+
+    .case-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .case-area {
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .case-year {
+      color: var(--text-muted);
+    }
+
+    .case-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .case-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .case-outcome {
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Ecosistema & Contacto */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+
+    .eco-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .eco-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .eco-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .contact-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-list .c-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .contact-list .c-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .contact-list a {
+      color: var(--accent-orange);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    footer.doc-footer {
+      padding: 28px 0 56px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Indicador de escena activa en scroll */
+    .scroll-hud {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 35;
+      background: rgba(10, 16, 28, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scroll-hud .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .eco-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-card,
+      .section-card {
+        padding: 22px;
+      }
+
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .scroll-hud {
+        display: none;
+      }
+    }
+
+    /* Impresión / Exportación limpia a PDF */
+    @media print {
+      .scroll-stage,
+      .topbar,
+      .filter-bar,
+      .scroll-hud,
+      .btn-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero {
+        padding: 0 0 14px;
+      }
+
+      section.doc-section {
+        padding: 10px 0;
+        break-inside: avoid;
+      }
+
+      .hero-card,
+      .section-card,
+      .meta-panel,
+      .kpi-box,
+      .pillar-card,
+      .case-card,
+      .eco-box,
+      .collab-banner {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+
+      .case-card.is-hidden {
+        display: flex !important;
+      }
+
+      h1, h2, h3, .meta-item .v, .contact-list .c-val, .story-copy strong {
+        color: #111827 !important;
+      }
+
+      .hero-lead, .story-copy p, .pillar-card p, .pillar-list li, .case-card p, .collab-banner p, .kpi-label {
+        color: #374151 !important;
+      }
+
+      .eyebrow, .kpi-num, .pillar-num, .brand-wordmark .crj-mark span {
+        color: #c2410c !important;
+      }
+
+      .section-code, .hero-tagline, .case-area, .meta-item a {
+        color: #0369a1 !important;
+      }
+
+      .case-outcome {
+        background: #f0fdf4 !important;
+        border-color: #86efac !important;
+        color: #166534 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondos dinámicos de scrollytelling -->
+  <div class="scroll-stage" aria-hidden="true">
+    <!-- Escena 0: Identidad & Placas / Trazas PCB -->
+    <div id="scene-0" class="scene-layer is-active" data-speed="0.18">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="pcbGrid" width="72" height="72" patternUnits="userSpaceOnUse">
+            <path d="M 72 0 L 0 0 0 72" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1" />
+            <circle cx="0" cy="0" r="1.8" fill="rgba(255,85,0,0.28)" />
+          </pattern>
+        </defs>
+        <rect width="1440" height="900" fill="url(#pcbGrid)" />
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 90 160 H 380 L 440 220 H 760" stroke="rgba(255,85,0,0.22)" stroke-width="2" />
+          <path d="M 160 210 H 340 L 400 270 H 690" stroke="rgba(56,189,248,0.18)" stroke-width="1.5" />
+          <path d="M 1360 190 H 1080 L 1010 260 H 830" stroke="rgba(255,85,0,0.24)" stroke-width="2" />
+          <path d="M 1290 690 H 980 L 910 620 H 620" stroke="rgba(56,189,248,0.2)" stroke-width="1.8" />
+          <rect x="690" y="195" width="140" height="90" rx="8" stroke="rgba(255,85,0,0.3)" stroke-width="1.8" />
+          <rect x="712" y="217" width="96" height="46" rx="4" stroke="rgba(56,189,248,0.25)" stroke-width="1.2" />
+        </g>
+        <g fill="rgba(255,85,0,0.45)">
+          <circle cx="90" cy="160" r="4" />
+          <circle cx="760" cy="220" r="4" />
+          <circle cx="1360" cy="190" r="4" />
+          <circle cx="620" cy="620" r="4" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Escena 1: Perfil & Storytelling (Geometría modular CRJ) -->
+    <div id="scene-1" class="scene-layer" data-speed="0.24">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g opacity="0.22">
+          <polygon points="1180,80 1320,220 1180,360 1040,220" fill="none" stroke="#ff5500" stroke-width="2" />
+          <polygon points="1180,125 1275,220 1180,315 1085,220" fill="rgba(255,85,0,0.08)" />
+          <rect x="110" y="540" width="160" height="160" transform="rotate(15 190 620)" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="220" y1="260" x2="1090" y2="640" stroke="rgba(148,163,184,0.25)" stroke-width="1.2" stroke-dasharray="6 8" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Escena 2: Cinco Pilares (Microsoldadura QFN / Puntos de prueba / POS) -->
+    <div id="scene-2" class="scene-layer" data-speed="0.28">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="rgba(255,85,0,0.22)" stroke-width="1.6">
+          <rect x="140" y="200" width="220" height="220" rx="12" />
+          <rect x="185" y="245" width="130" height="130" rx="6" stroke="rgba(56,189,248,0.25)" />
+          <path d="M 165 200 V 180 M 205 200 V 180 M 245 200 V 180 M 285 200 V 180 M 325 200 V 180" />
+          <path d="M 165 420 V 440 M 205 420 V 440 M 245 420 V 440 M 285 420 V 440 M 325 420 V 440" />
+          <path d="M 140 235 H 120 M 140 280 H 120 M 140 325 H 120 M 140 370 H 120" />
+          <path d="M 360 235 H 380 M 360 280 H 380 M 360 325 H 380 M 360 370 H 380" />
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="13" fill="rgba(56,189,248,0.28)">
+          <text x="196" y="272">VIN_19V</text>
+          <text x="196" y="302">3V3_S5</text>
+          <text x="196" y="332">ISENSE</text>
+          <text x="196" y="362">GND_REF</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Escena 3: Casos Documentados (Tablas SQL / Auditoría / Control) -->
+    <div id="scene-3" class="scene-layer" data-speed="0.22">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="rgba(56,189,248,0.2)" stroke-width="1.5">
+          <rect x="1020" y="180" width="300" height="210" rx="8" />
+          <line x1="1020" y1="222" x2="1320" y2="222" />
+          <line x1="1020" y1="268" x2="1320" y2="268" />
+          <line x1="1020" y1="314" x2="1320" y2="314" />
+          <line x1="1120" y1="180" x2="1120" y2="390" />
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="12" fill="rgba(255,85,0,0.26)">
+          <text x="1035" y="206">w_products</text>
+          <text x="1136" y="206">w_departa</text>
+          <text x="1035" y="252">w_customers</text>
+          <text x="1136" y="252">w_pedidos</text>
+          <text x="1035" y="298">AUDIT_Z_X</text>
+          <text x="1136" y="298">PARAFISC</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Escena 4: Ecosistema & Contacto (Redes / Señal / Enlace) -->
+    <div id="scene-4" class="scene-layer" data-speed="0.2">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="rgba(255,85,0,0.2)" stroke-width="1.5">
+          <circle cx="720" cy="450" r="140" stroke-dasharray="5 7" />
+          <circle cx="720" cy="450" r="240" stroke="rgba(56,189,248,0.16)" />
+          <circle cx="720" cy="450" r="340" stroke-dasharray="3 9" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="content-layer">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand-lockup">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#0f172a" stroke="#ff5500" stroke-width="1.5" />
+            <path d="M10 11H26M18 11V25M11 25H25" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="3.5" fill="#ff5500" />
+          </svg>
+          <div class="brand-wordmark">
+            <span class="top-label">Dossier Corporativo</span>
+            <span class="crj-mark">SOPORTE <span>CRJ</span></span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Secciones del dossier">
+          <a href="#sec-perfil">Perfil</a>
+          <a href="#sec-pilares">Pilares</a>
+          <a href="#sec-casos">Casos & Inventarios</a>
+          <a href="#sec-contacto">Contacto</a>
+        </nav>
+
+        <button type="button" class="btn-print" onclick="window.print()">
+          <span>Imprimir / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Encabezado principal -->
+    <main id="top">
+      <section id="sec-hero" class="hero" data-scene="0" data-scene-label="01 // Identidad PCB & Hardware">
+        <div class="container">
+          <div class="hero-card">
+            <div class="eyebrow">SOPORTE C.R.J, C.A. · Fundada en 2015</div>
+            <div class="hero-grid">
+              <div>
+                <h1>SOPORTE <span class="accent">CRJ</span></h1>
+                <div class="hero-tagline">Servicio técnico a un click de distancia · Operación integral en Venezuela</div>
+                <p class="hero-lead">
+                  Currículum corporativo y hoja de experiencia de <strong>SOPORTE C.R.J, C.A.</strong>: diagnóstico y
+                  <strong>microsoldadura a nivel de componente</strong>, <strong>cursos y capacitación con Gisin3 y Sistemas D3xD</strong>,
+                  <strong>auditoría, organización y automatización de inventarios</strong> en conjunto con empresas amigas,
+                  <strong>consultoría de servicios fiscales y parafiscales</strong> y <strong>ventas</strong>.
+                </p>
+                <div class="chip-row">
+                  <span class="chip orange">Microsoldadura de Placas</span>
+                  <span class="chip">Cursos Gisin3 / D3xD</span>
+                  <span class="chip">Inventarios Automatizados</span>
+                  <span class="chip">Consultoría Fiscal y Parafiscal</span>
+                  <span class="chip">Ventas & Punto de Venta</span>
+                </div>
+              </div>
+
+              <aside class="meta-panel" aria-label="Ficha corporativa">
+                <div class="meta-title">Ficha Institucional</div>
+                <div class="meta-item">
+                  <span class="k">Razón Social</span>
+                  <span class="v">SOPORTE C.R.J, C.A.</span>
+                </div>
+                <div class="meta-item">
+                  <span class="k">Fundación</span>
+                  <span class="v">2015</span>
+                </div>
+                <div class="meta-item">
+                  <span class="k">Liderazgo Técnico</span>
+                  <span class="v">Roger Castillo</span>
+                </div>
+                <div class="meta-item">
+                  <span class="k">Web & Repositorio</span>
+                  <span class="v">
+                    <a href="https://www.soportecrj.com" target="_blank" rel="noopener">soportecrj.com</a> ·
+                    <a href="https://github.com/SOPORTECRJ" target="_blank" rel="noopener">github.com/SOPORTECRJ</a>
+                  </span>
+                </div>
+                <div class="meta-item">
+                  <span class="k">Teléfono / WhatsApp</span>
+                  <span class="v"><a href="tel:04129020243">0412-902-0243</a></span>
+                </div>
+              </aside>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-num">2015</div>
+                <div class="kpi-label">Año de fundación de la empresa</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">5</div>
+                <div class="kpi-label">Líneas de ejecución directa</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">SQL</div>
+                <div class="kpi-label">Catálogos automatizados y tienda virtual</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-num">POS</div>
+                <div class="kpi-label">Auditoría en campo, ERP y fiscalidad</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 // Perfil Corporativo & Storytelling -->
+      <section id="sec-perfil" class="doc-section" data-scene="1" data-scene-label="02 // Historia & Colaboración">
+        <div class="container">
+          <div class="section-card">
+            <div class="section-head">
+              <div class="section-code">01 // Perfil Corporativo & Storytelling</div>
+              <h2>Trayectoria desde 2015 uniendo banco técnico, operación comercial e inventarios</h2>
+            </div>
+
+            <div class="story-copy">
+              <p>
+                Fundada en <strong>2015</strong> y liderada por <strong>Roger Castillo</strong>, <strong>SOPORTE C.R.J, C.A.</strong>
+                construyó su reputación resolviendo fallas críticas donde otros solo cambian piezas: rescatando placas madre
+                mediante <strong>microsoldadura a nivel de componente</strong>, auditando infraestructura de red y punto de venta en
+                sitio, y entrenando al personal de cada comercio para operar con orden.
+              </p>
+              <p>
+                En paralelo, hemos impulsado la <strong>auditoría, organización y automatización de inventarios</strong> y
+                cotizadores multimoneda en conjunto con <strong>empresas amigas y aliados tecnológicos</strong>, conectando listas
+                de precios en PDF, Excel, capturas y <em>flyers</em> directamente con catálogos estructurados, tiendas virtuales
+                y bases de datos <strong>Gisin3 / Sistemas D3xD</strong>.
+              </p>
+            </div>
+
+            <div class="collab-banner">
+              <div class="collab-badge">RED ALIADA</div>
+              <div>
+                <h3>Inventarios automatizados y herramientas en conjunto con empresas amigas</h3>
+                <p>
+                  Trabajamos hombro a hombro con empresas amigas y aliados del ecosistema para automatizar la lectura de listas
+                  de proveedores, consolidar catálogos masivos hacia esquemas SQL (<code>w_products</code>, <code>w_departa</code>,
+                  <code>w_customers</code>, <code>w_pedidos</code>) y mantener sincronizada la operación comercial y fiscal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 // Cinco Pilares de Operación Directa -->
+      <section id="sec-pilares" class="doc-section" data-scene="2" data-scene-label="03 // Microsoldadura & ERP">
+        <div class="container">
+          <div class="section-card">
+            <div class="section-head">
+              <div class="section-code">02 // Capacidades Directas</div>
+              <h2>Cinco líneas de ejecución de SOPORTE C.R.J, C.A.</h2>
+            </div>
+
+            <div class="pillars-grid">
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-num">PILAR 01</span>
+                  <span class="pillar-tag">Hardware</span>
+                </div>
+                <h3>Microsoldadura a Nivel de Componente</h3>
+                <p>Diagnóstico y reparación de placas madre de laptops y electrónica mediante esquemáticos, <em>boardviews</em> y medición en banco.</p>
+                <ul class="pillar-list">
+                  <li>Seguimiento de rieles de alimentación y etapas de carga/potencia</li>
+                  <li>Inyección de voltaje controlada y detección térmica</li>
+                  <li>Reemplazo de ICs, MOSFETs, conectores y recuperación de pistas</li>
+                </ul>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-num">PILAR 02</span>
+                  <span class="pillar-tag">Formación</span>
+                </div>
+                <h3>Cursos y Capacitación con el Sistema</h3>
+                <p>Entrenamiento práctico para operadores, cajeros y administradores en <strong>Gisin3</strong> y <strong>Sistemas D3xD</strong>.</p>
+                <ul class="pillar-list">
+                  <li>Flujos diarios de caja, facturación y operación administrativa</li>
+                  <li>Configuración de recetas, combos y productos compuestos</li>
+                  <li>Buenas prácticas para reducir errores de registro y cierre</li>
+                </ul>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-num">PILAR 03</span>
+                  <span class="pillar-tag">Inventarios</span>
+                </div>
+                <h3>Auditoría, Organización y Automatización de Inventarios</h3>
+                <p>Levantamiento, depuración y carga automatizada de existencias y catálogos en conjunto con empresas amigas.</p>
+                <ul class="pillar-list">
+                  <li>Extracción automática desde PDF, Excel, imágenes y <em>flyers</em></li>
+                  <li>Normalización departamental y mapeo hacia tablas SQL</li>
+                  <li>Auditoría física vs. registro en sistema y conciliación</li>
+                </ul>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-num">PILAR 04</span>
+                  <span class="pillar-tag">Cumplimiento</span>
+                </div>
+                <h3>Consultoría Fiscal y Parafiscal</h3>
+                <p>Asesoría técnica y operativa sobre cumplimiento fiscal, dispositivos fiscales y aportes parafiscales.</p>
+                <ul class="pillar-list">
+                  <li>Integración y revisión operativa de impresoras y máquinas fiscales</li>
+                  <li>Verificación de reportes Z/X, libros de compras y ventas e insumos</li>
+                  <li>Orientación sobre obligaciones fiscales y contribuciones parafiscales</li>
+                </ul>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-top">
+                  <span class="pillar-num">PILAR 05</span>
+                  <span class="pillar-tag">Comercial</span>
+                </div>
+                <h3>Ventas de Equipos y Soluciones</h3>
+                <p>Suministro de equipos computacionales, puntos de venta, accesorios, repuestos e insumos adaptados al presupuesto.</p>
+                <ul class="pillar-list">
+                  <li>Equipos POS, computadoras, redes, CCTV y balanzas</li>
+                  <li>Insumos fiscales y componentes electrónicos/de reemplazo</li>
+                  <li>Cotización transparente en divisas, Bolívares y cuotas Cashea</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 // Casos e Inventarios Documentados -->
+      <section id="sec-casos" class="doc-section" data-scene="3" data-scene-label="04 // Casos & Inventarios">
+        <div class="container">
+          <div class="section-card">
+            <div class="section-head">
+              <div class="section-code">03 // Casos Reales & Inventarios Automatizados</div>
+              <h2>Proyectos ejecutados y casos documentados</h2>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filtrar casos por área">
+              <button type="button" class="filter-btn is-selected" data-filter="all">Todos (8)</button>
+              <button type="button" class="filter-btn" data-filter="inventarios">Inventarios Automatizados</button>
+              <button type="button" class="filter-btn" data-filter="microsoldadura">Microsoldadura</button>
+              <button type="button" class="filter-btn" data-filter="erp">Gisin3 / D3xD</button>
+              <button type="button" class="filter-btn" data-filter="fiscal">Fiscal y Parafiscal</button>
+              <button type="button" class="filter-btn" data-filter="ventas">Ventas</button>
+            </div>
+
+            <div class="cases-grid">
+              <article class="case-card" data-category="inventarios">
+                <div class="case-meta">
+                  <span class="case-area">Inventarios Automatizados</span>
+                  <span class="case-year">Empresas Amigas</span>
+                </div>
+                <h3>Automatización de Catálogos Multi-Formato hacia SQL</h3>
+                <p>Flujo desarrollado en conjunto con empresas amigas para leer listas de proveedores en PDF, Excel, capturas y <em>flyers</em> mediante Google Apps Script + Drive y consolidarlos en plantillas de importación SQL (<code>w_products</code>, <code>w_departa</code>, <code>w_sealers</code>).</p>
+                <div class="case-outcome">Resultado: Carga masiva limpia sin digitación manual repetitiva</div>
+              </article>
+
+              <article class="case-card" data-category="inventarios">
+                <div class="case-meta">
+                  <span class="case-area">Inventarios Automatizados</span>
+                  <span class="case-year">Tienda Virtual & POS</span>
+                </div>
+                <h3>Sincronización de Inventarios y Cotizador Multimoneda</h3>
+                <p>Integración de inventarios de hardware y redes con consulta en tiempo real, cálculo automático de márgenes, tasa BCV/divisas y modalidades de pago (contado y cuotas Cashea) conectado a catálogos web ligeros.</p>
+                <div class="case-outcome">Resultado: Precios actualizados y trazabilidad por departamento</div>
+              </article>
+
+              <article class="case-card" data-category="inventarios">
+                <div class="case-meta">
+                  <span class="case-area">Auditoría & Campo</span>
+                  <span class="case-year">Nov 2026</span>
+                </div>
+                <h3>Auditoría Integral de Infraestructura y POS — Inversiones Mowisa 2022 C.A.</h3>
+                <p>Levantamiento técnico en sitio de red estructurada, respaldo eléctrico/UPS, sistema CCTV, cajas punto de venta y operación administrativa D3xD con entrega de informe técnico formal y plan de mejoras.</p>
+                <div class="case-outcome">Resultado: Diagnóstico completo y hoja de ruta de continuidad operativa</div>
+              </article>
+
+              <article class="case-card" data-category="microsoldadura">
+                <div class="case-meta">
+                  <span class="case-area">Microsoldadura</span>
+                  <span class="case-year">Banco Técnico</span>
+                </div>
+                <h3>Rescate de Placas Madre por Cortos y Fallas de Alimentación</h3>
+                <p>Diagnóstico a nivel de componente sobre arquitecturas Samsung (BA41-02291A), Dell Latitude (3150), HP Victus, HP EliteBook (840 G6) y Lenovo IdeaPad (S340-15IWL) mediante trazado de esquemáticos, inyección de voltaje y análisis térmico.</p>
+                <div class="case-outcome">Resultado: Recuperación de tarjetas madre y sustitución precisa de ICs</div>
+              </article>
+
+              <article class="case-card" data-category="microsoldadura">
+                <div class="case-meta">
+                  <span class="case-area">Microsoldadura</span>
+                  <span class="case-year">Laboratorio</span>
+                </div>
+                <h3>Gestión Técnica de Componentes SMD y Placas Donantes</h3>
+                <p>Catalogación de repuestos críticos de etapa de potencia (controladores Buck-Boost/NVDC como ISL9538H, MOSFETs, conectores M.2 Key M y puertos eDP/FPC) para respuesta rápida en taller.</p>
+                <div class="case-outcome">Resultado: Reducción de tiempos de espera en reparaciones complejas</div>
+              </article>
+
+              <article class="case-card" data-category="erp">
+                <div class="case-meta">
+                  <span class="case-area">Gisin3 / D3xD</span>
+                  <span class="case-year">Diagnóstico & Cursos</span>
+                </div>
+                <h3>Capacitación Operativa y Documentación de Incidencias Críticas</h3>
+                <p>Entrenamiento de equipos comerciales en facturación, recetas y productos compuestos en Gisin3 / Sistemas D3xD, además de documentación técnica reproducible (como análisis de excepciones <code>System.OverflowException</code> en facturación).</p>
+                <div class="case-outcome">Resultado: Operación fluida en caja y escalamiento técnico efectivo</div>
+              </article>
+
+              <article class="case-card" data-category="fiscal">
+                <div class="case-meta">
+                  <span class="case-area">Fiscal y Parafiscal</span>
+                  <span class="case-year">Consultoría</span>
+                </div>
+                <h3>Integración de Impresoras Fiscales y Cumplimiento Parafiscal</h3>
+                <p>Configuración COM/DLL entre sistemas administrativos e impresoras fiscales, revisión operativa de reportes Z/X, libros de compras y ventas y orientación sobre obligaciones fiscales y aportes parafiscales.</p>
+                <div class="case-outcome">Resultado: Emisión fiscal estable y orden administrativo</div>
+              </article>
+
+              <article class="case-card" data-category="ventas">
+                <div class="case-meta">
+                  <span class="case-area">Ventas</span>
+                  <span class="case-year">Comercial</span>
+                </div>
+                <h3>Suministro de Equipos POS, Redes, Repuestos e Insumos Fiscales</h3>
+                <p>Venta consultiva de computadoras, equipos de red (routers/XPON), puntos de venta, periféricos, insumos fiscales y componentes electrónicos ajustados a cada operación.</p>
+                <div class="case-outcome">Resultado: Equipamiento compatible y respaldado por soporte técnico</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 // Ecosistema & Contacto -->
+      <section id="sec-contacto" class="doc-section" data-scene="4" data-scene-label="05 // Canales & Alcance">
+        <div class="container">
+          <div class="section-card">
+            <div class="section-head">
+              <div class="section-code">04 // Canales de Atención</div>
+              <h2>Ecosistema de trabajo y contacto directo</h2>
+            </div>
+
+            <div class="eco-grid">
+              <div class="eco-box">
+                <h3>Herramientas y Plataformas de Trabajo</h3>
+                <div class="eco-tags">
+                  <span class="chip orange">Gisin3 / Sistemas D3xD</span>
+                  <span class="chip">MySQL / Esquemas SQL</span>
+                  <span class="chip">Excel / Google Sheets</span>
+                  <span class="chip">Apps Script & Drive</span>
+                  <span class="chip">Esquemáticos & Boardviews</span>
+                  <span class="chip">Soporte Remoto & Campo</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                  Atención presencial en taller y comercios, soporte remoto inmediato y proyectos de automatización
+                  de inventarios ejecutados en conjunto con empresas amigas.
+                </p>
+              </div>
+
+              <div class="eco-box">
+                <h3>Contacto Oficial — SOPORTE C.R.J, C.A.</h3>
+                <ul class="contact-list">
+                  <li>
+                    <span class="c-label">Teléfono / WhatsApp</span>
+                    <span class="c-val"><a href="tel:04129020243">0412-902-0243</a></span>
+                  </li>
+                  <li>
+                    <span class="c-label">Sitio Web</span>
+                    <span class="c-val"><a href="https://www.soportecrj.com" target="_blank" rel="noopener">https://www.soportecrj.com</a></span>
+                  </li>
+                  <li>
+                    <span class="c-label">GitHub</span>
+                    <span class="c-val"><a href="https://github.com/SOPORTECRJ" target="_blank" rel="noopener">https://github.com/SOPORTECRJ</a></span>
+                  </li>
+                  <li>
+                    <span class="c-label">Correo Electrónico</span>
+                    <span class="c-val"><a href="mailto:SOPORTECRJ@GMAIL.COM">SOPORTECRJ@GMAIL.COM</a></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="doc-footer">
+      SOPORTE C.R.J, C.A. · Fundada en 2015 · 0412-902-0243 · Microsoldadura, Cursos Gisin3/D3xD, Inventarios Automatizados, Consultoría Fiscal/Parafiscal y Ventas
+    </footer>
+  </div>
+
+  <div class="scroll-hud" aria-hidden="true">
+    <span class="dot"></span>
+    <span id="hudText">01 // Identidad PCB & Hardware</span>
+  </div>
+
+  <script>
+    (function () {
+      const scenes = Array.from(document.querySelectorAll('.scene-layer'));
+      const trackedSections = Array.from(document.querySelectorAll('[data-scene]'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+      const hudText = document.getElementById('hudText');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      const caseCards = Array.from(document.querySelectorAll('.case-card'));
+
+      // Filtrado interactivo de casos
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+
+          caseCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            const show = filter === 'all' || category === filter;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+
+      // Actualización de escena de fondo y paralaje en scroll
+      function updateScrollScenes() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const viewportCenter = scrollY + window.innerHeight * 0.42;
+
+        let activeSection = trackedSections[0];
+        for (const sec of trackedSections) {
+          if (sec.offsetTop <= viewportCenter) {
+            activeSection = sec;
+          }
+        }
+
+        const activeSceneId = activeSection ? activeSection.getAttribute('data-scene') : '0';
+        const activeLabel = activeSection ? activeSection.getAttribute('data-scene-label') : '';
+
+        scenes.forEach((layer, idx) => {
+          const isCurrent = String(idx) === activeSceneId;
+          layer.classList.toggle('is-active', isCurrent);
+
+          const speed = parseFloat(layer.getAttribute('data-speed') || '0.2');
+          const offsetY = -(scrollY * speed) % 140;
+          const offsetX = Math.sin(scrollY * 0.0025 + idx) * 14;
+          layer.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
+        });
+
+        if (hudText && activeLabel) {
+          hudText.textContent = activeLabel;
+        }
+
+        const currentHref = activeSection && activeSection.id ? `#${activeSection.id}` : '';
+        navLinks.forEach((link) => {
+          const href = link.getAttribute('href');
+          const match =
+            href === currentHref ||
+            (currentHref === '#sec-hero' && href === '#sec-perfil');
+          link.classList.toggle('active-link', Boolean(match));
+        });
+      }
+
+      let ticking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              updateScrollScenes();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      updateScrollScenes();
+    })();
+  </script>
+</body>
+</html>
