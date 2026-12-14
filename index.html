@@ -1,1391 +1,1304 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOPORTE C.R.J, C.A. | Dossier Corporativo & Currículum Técnico</title>
-  <meta name="description" content="Dossier corporativo y currículum vitae de SOPORTE C.R.J, C.A. (fundada en 2015): microsoldadura a nivel de componente, cursos Gisin3/D3xD, auditoría y automatización de inventarios con empresas amigas, consultoría fiscal y parafiscal y ventas." />
+  <title>SoporteCRJ | Consultoría, Cotizador y Checklist Operativo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            crj: {
+              dark: '#0f172a',
+              navy: '#1e3a8a',
+              blue: '#2563eb',
+              light: '#eff6ff',
+              accent: '#0284c7',
+              whatsapp: '#16a34a',
+              whatsappHover: '#15803d',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg-base: #070b12;
-      --bg-surface: rgba(13, 20, 34, 0.86);
-      --bg-surface-strong: #0e1626;
-      --bg-elevated: rgba(20, 31, 51, 0.9);
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(255, 85, 0, 0.42);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-orange: #ff5500;
-      --accent-orange-soft: rgba(255, 85, 0, 0.14);
-      --accent-blue: #38bdf8;
-      --accent-blue-soft: rgba(56, 189, 248, 0.13);
-      --accent-emerald: #34d399;
-      --accent-amber: #fbbf24;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --max-w: 1120px;
+    html {
+      scroll-behavior: smooth;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      line-height: 1.65;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Fondos de scrollytelling vinculados al scroll */
-    .scroll-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 82% 14%, rgba(255, 85, 0, 0.12), transparent 36%),
-        radial-gradient(circle at 15% 78%, rgba(56, 189, 248, 0.11), transparent 40%),
-        linear-gradient(180deg, #070b12 0%, #09101c 50%, #060910 100%);
-    }
-
-    .scene-layer {
-      position: absolute;
-      inset: -8%;
-      width: 116%;
-      height: 116%;
-      opacity: 0;
-      transition: opacity 0.65s ease;
-      will-change: transform, opacity;
-    }
-
-    .scene-layer.is-active {
-      opacity: 1;
-    }
-
-    .scene-layer svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .content-layer {
-      position: relative;
-      z-index: 1;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Navegación superior */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 11, 18, 0.78);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .topbar-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-
-    .brand-wordmark .top-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .brand-wordmark .crj-mark {
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.04em;
-      color: #cbd5e1;
-    }
-
-    .brand-wordmark .crj-mark span {
-      color: var(--accent-orange);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 0.86rem;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      transition: all 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active-link {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .btn-print {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #ff5500, #ea580c);
-      color: #ffffff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 85, 0, 0.28);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-print:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(255, 85, 0, 0.4);
-    }
-
-    /* Encabezado / Hero */
-    .hero {
-      padding: 64px 0 40px;
-    }
-
-    .hero-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(12px);
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-orange);
-      margin-bottom: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .eyebrow::before {
-      content: "";
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
-      background: var(--accent-orange);
-      box-shadow: 0 0 10px var(--accent-orange);
     }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 0.95fr;
-      gap: 32px;
-      align-items: start;
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
     }
-
-    h1 {
-      font-size: clamp(2rem, 4.2vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin-bottom: 12px;
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
     }
-
-    h1 .accent {
-      color: var(--accent-orange);
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
     }
-
-    .hero-tagline {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--accent-blue);
-      margin-bottom: 16px;
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-
-    .hero-lead {
-      color: var(--text-secondary);
-      font-size: 1.02rem;
-      max-width: 62ch;
-      margin-bottom: 24px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-primary);
-      background: rgba(148, 163, 184, 0.1);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 6px 11px;
-      border-radius: 999px;
-    }
-
-    .chip.orange {
-      color: #ffedd5;
-      background: var(--accent-orange-soft);
-      border-color: rgba(255, 85, 0, 0.35);
-    }
-
-    .meta-panel {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .meta-title {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 10px;
-    }
-
-    .meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .meta-item .k {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .meta-item .v {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .meta-item a {
-      color: var(--accent-blue);
-      text-decoration: none;
-    }
-
-    .meta-item a:hover {
-      text-decoration: underline;
-    }
-
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .kpi-box {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .kpi-num {
-      font-family: var(--font-mono);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent-orange);
-      line-height: 1.15;
-    }
-
-    .kpi-label {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    /* Secciones */
-    section.doc-section {
-      padding: 36px 0;
-    }
-
-    .section-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    .section-head {
-      margin-bottom: 22px;
-    }
-
-    .section-code {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 6px;
-    }
-
-    h2 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .story-copy p {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      margin-bottom: 14px;
-    }
-
-    .story-copy strong {
-      color: var(--text-primary);
-    }
-
-    .collab-banner {
-      margin-top: 18px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(255, 85, 0, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-    }
-
-    .collab-badge {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      background: rgba(7, 11, 18, 0.75);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      flex-shrink: 0;
-    }
-
-    .collab-banner h3 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .collab-banner p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    /* Cinco Pilares */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .pillar-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .pillar-card:hover {
-      border-color: var(--border-strong);
+    .card-hover:hover {
       transform: translateY(-2px);
-    }
-
-    .pillar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .pillar-num {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-orange);
-      background: var(--accent-orange-soft);
-      padding: 4px 9px;
-      border-radius: var(--radius-sm);
-    }
-
-    .pillar-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .pillar-card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .pillar-card p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .pillar-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    .pillar-list li {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .pillar-list li::before {
-      content: "›";
-      position: absolute;
-      left: 0;
-      color: var(--accent-orange);
-      font-weight: 700;
-    }
-
-    /* Filtros y Casos Documentados */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .filter-btn {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.7);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text-primary);
-      border-color: rgba(148, 163, 184, 0.4);
-    }
-
-    .filter-btn.is-selected {
-      background: var(--accent-orange);
-      border-color: var(--accent-orange);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .case-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .case-card.is-hidden {
-      display: none;
-    }
-
-    .case-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-    }
-
-    .case-area {
-      color: var(--accent-blue);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .case-year {
-      color: var(--text-muted);
-    }
-
-    .case-card h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .case-card p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .case-outcome {
-      margin-top: auto;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--accent-emerald);
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.22);
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-    }
-
-    /* Ecosistema & Contacto */
-    .eco-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-    }
-
-    .eco-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 22px;
-    }
-
-    .eco-box h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-    }
-
-    .eco-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .contact-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .contact-list li {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    .contact-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .contact-list .c-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .contact-list .c-val {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .contact-list a {
-      color: var(--accent-orange);
-      text-decoration: none;
-    }
-
-    .contact-list a:hover {
-      text-decoration: underline;
-    }
-
-    footer.doc-footer {
-      padding: 28px 0 56px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* Indicador de escena activa en scroll */
-    .scroll-hud {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 35;
-      background: rgba(10, 16, 28, 0.88);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      backdrop-filter: blur(10px);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .scroll-hud .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-orange);
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .eco-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .kpi-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero-card,
-      .section-card {
-        padding: 22px;
-      }
-
-      .kpi-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .scroll-hud {
-        display: none;
-      }
-    }
-
-    /* Impresión / Exportación limpia a PDF */
-    @media print {
-      .scroll-stage,
-      .topbar,
-      .filter-bar,
-      .scroll-hud,
-      .btn-print {
-        display: none !important;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #111827 !important;
-        font-size: 10.5pt;
-        line-height: 1.45;
-      }
-
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
-
-      .hero {
-        padding: 0 0 14px;
-      }
-
-      section.doc-section {
-        padding: 10px 0;
-        break-inside: avoid;
-      }
-
-      .hero-card,
-      .section-card,
-      .meta-panel,
-      .kpi-box,
-      .pillar-card,
-      .case-card,
-      .eco-box,
-      .collab-banner {
-        background: #ffffff !important;
-        color: #111827 !important;
-        border: 1px solid #d1d5db !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-      }
-
-      .case-card.is-hidden {
-        display: flex !important;
-      }
-
-      h1, h2, h3, .meta-item .v, .contact-list .c-val, .story-copy strong {
-        color: #111827 !important;
-      }
-
-      .hero-lead, .story-copy p, .pillar-card p, .pillar-list li, .case-card p, .collab-banner p, .kpi-label {
-        color: #374151 !important;
-      }
-
-      .eyebrow, .kpi-num, .pillar-num, .brand-wordmark .crj-mark span {
-        color: #c2410c !important;
-      }
-
-      .section-code, .hero-tagline, .case-area, .meta-item a {
-        color: #0369a1 !important;
-      }
-
-      .case-outcome {
-        background: #f0fdf4 !important;
-        border-color: #86efac !important;
-        color: #166534 !important;
-      }
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+      border-color: #93c5fd;
     }
   </style>
 </head>
-<body>
-  <!-- Fondos dinámicos de scrollytelling -->
-  <div class="scroll-stage" aria-hidden="true">
-    <!-- Escena 0: Identidad & Placas / Trazas PCB -->
-    <div id="scene-0" class="scene-layer is-active" data-speed="0.18">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="pcbGrid" width="72" height="72" patternUnits="userSpaceOnUse">
-            <path d="M 72 0 L 0 0 0 72" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1" />
-            <circle cx="0" cy="0" r="1.8" fill="rgba(255,85,0,0.28)" />
-          </pattern>
-        </defs>
-        <rect width="1440" height="900" fill="url(#pcbGrid)" />
-        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 90 160 H 380 L 440 220 H 760" stroke="rgba(255,85,0,0.22)" stroke-width="2" />
-          <path d="M 160 210 H 340 L 400 270 H 690" stroke="rgba(56,189,248,0.18)" stroke-width="1.5" />
-          <path d="M 1360 190 H 1080 L 1010 260 H 830" stroke="rgba(255,85,0,0.24)" stroke-width="2" />
-          <path d="M 1290 690 H 980 L 910 620 H 620" stroke="rgba(56,189,248,0.2)" stroke-width="1.8" />
-          <rect x="690" y="195" width="140" height="90" rx="8" stroke="rgba(255,85,0,0.3)" stroke-width="1.8" />
-          <rect x="712" y="217" width="96" height="46" rx="4" stroke="rgba(56,189,248,0.25)" stroke-width="1.2" />
-        </g>
-        <g fill="rgba(255,85,0,0.45)">
-          <circle cx="90" cy="160" r="4" />
-          <circle cx="760" cy="220" r="4" />
-          <circle cx="1360" cy="190" r="4" />
-          <circle cx="620" cy="620" r="4" />
-        </g>
-      </svg>
-    </div>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Escena 1: Perfil & Storytelling (Geometría modular CRJ) -->
-    <div id="scene-1" class="scene-layer" data-speed="0.24">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <g opacity="0.22">
-          <polygon points="1180,80 1320,220 1180,360 1040,220" fill="none" stroke="#ff5500" stroke-width="2" />
-          <polygon points="1180,125 1275,220 1180,315 1085,220" fill="rgba(255,85,0,0.08)" />
-          <rect x="110" y="540" width="160" height="160" transform="rotate(15 190 620)" fill="none" stroke="#38bdf8" stroke-width="1.8" />
-          <line x1="220" y1="260" x2="1090" y2="640" stroke="rgba(148,163,184,0.25)" stroke-width="1.2" stroke-dasharray="6 8" />
-        </g>
-      </svg>
-    </div>
-
-    <!-- Escena 2: Cinco Pilares (Microsoldadura QFN / Puntos de prueba / POS) -->
-    <div id="scene-2" class="scene-layer" data-speed="0.28">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <g fill="none" stroke="rgba(255,85,0,0.22)" stroke-width="1.6">
-          <rect x="140" y="200" width="220" height="220" rx="12" />
-          <rect x="185" y="245" width="130" height="130" rx="6" stroke="rgba(56,189,248,0.25)" />
-          <path d="M 165 200 V 180 M 205 200 V 180 M 245 200 V 180 M 285 200 V 180 M 325 200 V 180" />
-          <path d="M 165 420 V 440 M 205 420 V 440 M 245 420 V 440 M 285 420 V 440 M 325 420 V 440" />
-          <path d="M 140 235 H 120 M 140 280 H 120 M 140 325 H 120 M 140 370 H 120" />
-          <path d="M 360 235 H 380 M 360 280 H 380 M 360 325 H 380 M 360 370 H 380" />
-        </g>
-        <g font-family="JetBrains Mono, monospace" font-size="13" fill="rgba(56,189,248,0.28)">
-          <text x="196" y="272">VIN_19V</text>
-          <text x="196" y="302">3V3_S5</text>
-          <text x="196" y="332">ISENSE</text>
-          <text x="196" y="362">GND_REF</text>
-        </g>
-      </svg>
-    </div>
-
-    <!-- Escena 3: Casos Documentados (Tablas SQL / Auditoría / Control) -->
-    <div id="scene-3" class="scene-layer" data-speed="0.22">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <g fill="none" stroke="rgba(56,189,248,0.2)" stroke-width="1.5">
-          <rect x="1020" y="180" width="300" height="210" rx="8" />
-          <line x1="1020" y1="222" x2="1320" y2="222" />
-          <line x1="1020" y1="268" x2="1320" y2="268" />
-          <line x1="1020" y1="314" x2="1320" y2="314" />
-          <line x1="1120" y1="180" x2="1120" y2="390" />
-        </g>
-        <g font-family="JetBrains Mono, monospace" font-size="12" fill="rgba(255,85,0,0.26)">
-          <text x="1035" y="206">w_products</text>
-          <text x="1136" y="206">w_departa</text>
-          <text x="1035" y="252">w_customers</text>
-          <text x="1136" y="252">w_pedidos</text>
-          <text x="1035" y="298">AUDIT_Z_X</text>
-          <text x="1136" y="298">PARAFISC</text>
-        </g>
-      </svg>
-    </div>
-
-    <!-- Escena 4: Ecosistema & Contacto (Redes / Señal / Enlace) -->
-    <div id="scene-4" class="scene-layer" data-speed="0.2">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <g fill="none" stroke="rgba(255,85,0,0.2)" stroke-width="1.5">
-          <circle cx="720" cy="450" r="140" stroke-dasharray="5 7" />
-          <circle cx="720" cy="450" r="240" stroke="rgba(56,189,248,0.16)" />
-          <circle cx="720" cy="450" r="340" stroke-dasharray="3 9" />
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <div class="content-layer">
-    <!-- Barra superior -->
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a href="#top" class="brand-lockup">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="9" fill="#0f172a" stroke="#ff5500" stroke-width="1.5" />
-            <path d="M10 11H26M18 11V25M11 25H25" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-            <circle cx="18" cy="18" r="3.5" fill="#ff5500" />
-          </svg>
-          <div class="brand-wordmark">
-            <span class="top-label">Dossier Corporativo</span>
-            <span class="crj-mark">SOPORTE <span>CRJ</span></span>
-          </div>
-        </a>
-
-        <nav class="nav-links" aria-label="Secciones del dossier">
-          <a href="#sec-perfil">Perfil</a>
-          <a href="#sec-pilares">Pilares</a>
-          <a href="#sec-casos">Casos & Inventarios</a>
-          <a href="#sec-contacto">Contacto</a>
-        </nav>
-
-        <button type="button" class="btn-print" onclick="window.print()">
-          <span>Imprimir / PDF</span>
-        </button>
+  <!-- Top Utility Bar (Estilo soportecrj.com) -->
+  <div class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 font-medium text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Atención Lun - Dom: 8:00 am - 10:00 pm
+        </span>
+        <span class="hidden md:inline text-slate-400">|</span>
+        <span class="hidden md:inline text-slate-300">Caracas · La Florida · Desde 2015</span>
       </div>
-    </header>
-
-    <!-- Encabezado principal -->
-    <main id="top">
-      <section id="sec-hero" class="hero" data-scene="0" data-scene-label="01 // Identidad PCB & Hardware">
-        <div class="container">
-          <div class="hero-card">
-            <div class="eyebrow">SOPORTE C.R.J, C.A. · Fundada en 2015</div>
-            <div class="hero-grid">
-              <div>
-                <h1>SOPORTE <span class="accent">CRJ</span></h1>
-                <div class="hero-tagline">Servicio técnico a un click de distancia · Operación integral en Venezuela</div>
-                <p class="hero-lead">
-                  Currículum corporativo y hoja de experiencia de <strong>SOPORTE C.R.J, C.A.</strong>: diagnóstico y
-                  <strong>microsoldadura a nivel de componente</strong>, <strong>cursos y capacitación con Gisin3 y Sistemas D3xD</strong>,
-                  <strong>auditoría, organización y automatización de inventarios</strong> en conjunto con empresas amigas,
-                  <strong>consultoría de servicios fiscales y parafiscales</strong> y <strong>ventas</strong>.
-                </p>
-                <div class="chip-row">
-                  <span class="chip orange">Microsoldadura de Placas</span>
-                  <span class="chip">Cursos Gisin3 / D3xD</span>
-                  <span class="chip">Inventarios Automatizados</span>
-                  <span class="chip">Consultoría Fiscal y Parafiscal</span>
-                  <span class="chip">Ventas & Punto de Venta</span>
-                </div>
-              </div>
-
-              <aside class="meta-panel" aria-label="Ficha corporativa">
-                <div class="meta-title">Ficha Institucional</div>
-                <div class="meta-item">
-                  <span class="k">Razón Social</span>
-                  <span class="v">SOPORTE C.R.J, C.A.</span>
-                </div>
-                <div class="meta-item">
-                  <span class="k">Fundación</span>
-                  <span class="v">2015</span>
-                </div>
-                <div class="meta-item">
-                  <span class="k">Liderazgo Técnico</span>
-                  <span class="v">Roger Castillo</span>
-                </div>
-                <div class="meta-item">
-                  <span class="k">Web & Repositorio</span>
-                  <span class="v">
-                    <a href="https://www.soportecrj.com" target="_blank" rel="noopener">soportecrj.com</a> ·
-                    <a href="https://github.com/SOPORTECRJ" target="_blank" rel="noopener">github.com/SOPORTECRJ</a>
-                  </span>
-                </div>
-                <div class="meta-item">
-                  <span class="k">Teléfono / WhatsApp</span>
-                  <span class="v"><a href="tel:04129020243">0412-902-0243</a></span>
-                </div>
-              </aside>
-            </div>
-
-            <div class="kpi-strip">
-              <div class="kpi-box">
-                <div class="kpi-num">2015</div>
-                <div class="kpi-label">Año de fundación de la empresa</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num">5</div>
-                <div class="kpi-label">Líneas de ejecución directa</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num">SQL</div>
-                <div class="kpi-label">Catálogos automatizados y tienda virtual</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num">POS</div>
-                <div class="kpi-label">Auditoría en campo, ERP y fiscalidad</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 01 // Perfil Corporativo & Storytelling -->
-      <section id="sec-perfil" class="doc-section" data-scene="1" data-scene-label="02 // Historia & Colaboración">
-        <div class="container">
-          <div class="section-card">
-            <div class="section-head">
-              <div class="section-code">01 // Perfil Corporativo & Storytelling</div>
-              <h2>Trayectoria desde 2015 uniendo banco técnico, operación comercial e inventarios</h2>
-            </div>
-
-            <div class="story-copy">
-              <p>
-                Fundada en <strong>2015</strong> y liderada por <strong>Roger Castillo</strong>, <strong>SOPORTE C.R.J, C.A.</strong>
-                construyó su reputación resolviendo fallas críticas donde otros solo cambian piezas: rescatando placas madre
-                mediante <strong>microsoldadura a nivel de componente</strong>, auditando infraestructura de red y punto de venta en
-                sitio, y entrenando al personal de cada comercio para operar con orden.
-              </p>
-              <p>
-                En paralelo, hemos impulsado la <strong>auditoría, organización y automatización de inventarios</strong> y
-                cotizadores multimoneda en conjunto con <strong>empresas amigas y aliados tecnológicos</strong>, conectando listas
-                de precios en PDF, Excel, capturas y <em>flyers</em> directamente con catálogos estructurados, tiendas virtuales
-                y bases de datos <strong>Gisin3 / Sistemas D3xD</strong>.
-              </p>
-            </div>
-
-            <div class="collab-banner">
-              <div class="collab-badge">RED ALIADA</div>
-              <div>
-                <h3>Inventarios automatizados y herramientas en conjunto con empresas amigas</h3>
-                <p>
-                  Trabajamos hombro a hombro con empresas amigas y aliados del ecosistema para automatizar la lectura de listas
-                  de proveedores, consolidar catálogos masivos hacia esquemas SQL (<code>w_products</code>, <code>w_departa</code>,
-                  <code>w_customers</code>, <code>w_pedidos</code>) y mantener sincronizada la operación comercial y fiscal.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02 // Cinco Pilares de Operación Directa -->
-      <section id="sec-pilares" class="doc-section" data-scene="2" data-scene-label="03 // Microsoldadura & ERP">
-        <div class="container">
-          <div class="section-card">
-            <div class="section-head">
-              <div class="section-code">02 // Capacidades Directas</div>
-              <h2>Cinco líneas de ejecución de SOPORTE C.R.J, C.A.</h2>
-            </div>
-
-            <div class="pillars-grid">
-              <article class="pillar-card">
-                <div class="pillar-top">
-                  <span class="pillar-num">PILAR 01</span>
-                  <span class="pillar-tag">Hardware</span>
-                </div>
-                <h3>Microsoldadura a Nivel de Componente</h3>
-                <p>Diagnóstico y reparación de placas madre de laptops y electrónica mediante esquemáticos, <em>boardviews</em> y medición en banco.</p>
-                <ul class="pillar-list">
-                  <li>Seguimiento de rieles de alimentación y etapas de carga/potencia</li>
-                  <li>Inyección de voltaje controlada y detección térmica</li>
-                  <li>Reemplazo de ICs, MOSFETs, conectores y recuperación de pistas</li>
-                </ul>
-              </article>
-
-              <article class="pillar-card">
-                <div class="pillar-top">
-                  <span class="pillar-num">PILAR 02</span>
-                  <span class="pillar-tag">Formación</span>
-                </div>
-                <h3>Cursos y Capacitación con el Sistema</h3>
-                <p>Entrenamiento práctico para operadores, cajeros y administradores en <strong>Gisin3</strong> y <strong>Sistemas D3xD</strong>.</p>
-                <ul class="pillar-list">
-                  <li>Flujos diarios de caja, facturación y operación administrativa</li>
-                  <li>Configuración de recetas, combos y productos compuestos</li>
-                  <li>Buenas prácticas para reducir errores de registro y cierre</li>
-                </ul>
-              </article>
-
-              <article class="pillar-card">
-                <div class="pillar-top">
-                  <span class="pillar-num">PILAR 03</span>
-                  <span class="pillar-tag">Inventarios</span>
-                </div>
-                <h3>Auditoría, Organización y Automatización de Inventarios</h3>
-                <p>Levantamiento, depuración y carga automatizada de existencias y catálogos en conjunto con empresas amigas.</p>
-                <ul class="pillar-list">
-                  <li>Extracción automática desde PDF, Excel, imágenes y <em>flyers</em></li>
-                  <li>Normalización departamental y mapeo hacia tablas SQL</li>
-                  <li>Auditoría física vs. registro en sistema y conciliación</li>
-                </ul>
-              </article>
-
-              <article class="pillar-card">
-                <div class="pillar-top">
-                  <span class="pillar-num">PILAR 04</span>
-                  <span class="pillar-tag">Cumplimiento</span>
-                </div>
-                <h3>Consultoría Fiscal y Parafiscal</h3>
-                <p>Asesoría técnica y operativa sobre cumplimiento fiscal, dispositivos fiscales y aportes parafiscales.</p>
-                <ul class="pillar-list">
-                  <li>Integración y revisión operativa de impresoras y máquinas fiscales</li>
-                  <li>Verificación de reportes Z/X, libros de compras y ventas e insumos</li>
-                  <li>Orientación sobre obligaciones fiscales y contribuciones parafiscales</li>
-                </ul>
-              </article>
-
-              <article class="pillar-card">
-                <div class="pillar-top">
-                  <span class="pillar-num">PILAR 05</span>
-                  <span class="pillar-tag">Comercial</span>
-                </div>
-                <h3>Ventas de Equipos y Soluciones</h3>
-                <p>Suministro de equipos computacionales, puntos de venta, accesorios, repuestos e insumos adaptados al presupuesto.</p>
-                <ul class="pillar-list">
-                  <li>Equipos POS, computadoras, redes, CCTV y balanzas</li>
-                  <li>Insumos fiscales y componentes electrónicos/de reemplazo</li>
-                  <li>Cotización transparente en divisas, Bolívares y cuotas Cashea</li>
-                </ul>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03 // Casos e Inventarios Documentados -->
-      <section id="sec-casos" class="doc-section" data-scene="3" data-scene-label="04 // Casos & Inventarios">
-        <div class="container">
-          <div class="section-card">
-            <div class="section-head">
-              <div class="section-code">03 // Casos Reales & Inventarios Automatizados</div>
-              <h2>Proyectos ejecutados y casos documentados</h2>
-            </div>
-
-            <div class="filter-bar" role="group" aria-label="Filtrar casos por área">
-              <button type="button" class="filter-btn is-selected" data-filter="all">Todos (8)</button>
-              <button type="button" class="filter-btn" data-filter="inventarios">Inventarios Automatizados</button>
-              <button type="button" class="filter-btn" data-filter="microsoldadura">Microsoldadura</button>
-              <button type="button" class="filter-btn" data-filter="erp">Gisin3 / D3xD</button>
-              <button type="button" class="filter-btn" data-filter="fiscal">Fiscal y Parafiscal</button>
-              <button type="button" class="filter-btn" data-filter="ventas">Ventas</button>
-            </div>
-
-            <div class="cases-grid">
-              <article class="case-card" data-category="inventarios">
-                <div class="case-meta">
-                  <span class="case-area">Inventarios Automatizados</span>
-                  <span class="case-year">Empresas Amigas</span>
-                </div>
-                <h3>Automatización de Catálogos Multi-Formato hacia SQL</h3>
-                <p>Flujo desarrollado en conjunto con empresas amigas para leer listas de proveedores en PDF, Excel, capturas y <em>flyers</em> mediante Google Apps Script + Drive y consolidarlos en plantillas de importación SQL (<code>w_products</code>, <code>w_departa</code>, <code>w_sealers</code>).</p>
-                <div class="case-outcome">Resultado: Carga masiva limpia sin digitación manual repetitiva</div>
-              </article>
-
-              <article class="case-card" data-category="inventarios">
-                <div class="case-meta">
-                  <span class="case-area">Inventarios Automatizados</span>
-                  <span class="case-year">Tienda Virtual & POS</span>
-                </div>
-                <h3>Sincronización de Inventarios y Cotizador Multimoneda</h3>
-                <p>Integración de inventarios de hardware y redes con consulta en tiempo real, cálculo automático de márgenes, tasa BCV/divisas y modalidades de pago (contado y cuotas Cashea) conectado a catálogos web ligeros.</p>
-                <div class="case-outcome">Resultado: Precios actualizados y trazabilidad por departamento</div>
-              </article>
-
-              <article class="case-card" data-category="inventarios">
-                <div class="case-meta">
-                  <span class="case-area">Auditoría & Campo</span>
-                  <span class="case-year">Nov 2026</span>
-                </div>
-                <h3>Auditoría Integral de Infraestructura y POS — Inversiones Mowisa 2022 C.A.</h3>
-                <p>Levantamiento técnico en sitio de red estructurada, respaldo eléctrico/UPS, sistema CCTV, cajas punto de venta y operación administrativa D3xD con entrega de informe técnico formal y plan de mejoras.</p>
-                <div class="case-outcome">Resultado: Diagnóstico completo y hoja de ruta de continuidad operativa</div>
-              </article>
-
-              <article class="case-card" data-category="microsoldadura">
-                <div class="case-meta">
-                  <span class="case-area">Microsoldadura</span>
-                  <span class="case-year">Banco Técnico</span>
-                </div>
-                <h3>Rescate de Placas Madre por Cortos y Fallas de Alimentación</h3>
-                <p>Diagnóstico a nivel de componente sobre arquitecturas Samsung (BA41-02291A), Dell Latitude (3150), HP Victus, HP EliteBook (840 G6) y Lenovo IdeaPad (S340-15IWL) mediante trazado de esquemáticos, inyección de voltaje y análisis térmico.</p>
-                <div class="case-outcome">Resultado: Recuperación de tarjetas madre y sustitución precisa de ICs</div>
-              </article>
-
-              <article class="case-card" data-category="microsoldadura">
-                <div class="case-meta">
-                  <span class="case-area">Microsoldadura</span>
-                  <span class="case-year">Laboratorio</span>
-                </div>
-                <h3>Gestión Técnica de Componentes SMD y Placas Donantes</h3>
-                <p>Catalogación de repuestos críticos de etapa de potencia (controladores Buck-Boost/NVDC como ISL9538H, MOSFETs, conectores M.2 Key M y puertos eDP/FPC) para respuesta rápida en taller.</p>
-                <div class="case-outcome">Resultado: Reducción de tiempos de espera en reparaciones complejas</div>
-              </article>
-
-              <article class="case-card" data-category="erp">
-                <div class="case-meta">
-                  <span class="case-area">Gisin3 / D3xD</span>
-                  <span class="case-year">Diagnóstico & Cursos</span>
-                </div>
-                <h3>Capacitación Operativa y Documentación de Incidencias Críticas</h3>
-                <p>Entrenamiento de equipos comerciales en facturación, recetas y productos compuestos en Gisin3 / Sistemas D3xD, además de documentación técnica reproducible (como análisis de excepciones <code>System.OverflowException</code> en facturación).</p>
-                <div class="case-outcome">Resultado: Operación fluida en caja y escalamiento técnico efectivo</div>
-              </article>
-
-              <article class="case-card" data-category="fiscal">
-                <div class="case-meta">
-                  <span class="case-area">Fiscal y Parafiscal</span>
-                  <span class="case-year">Consultoría</span>
-                </div>
-                <h3>Integración de Impresoras Fiscales y Cumplimiento Parafiscal</h3>
-                <p>Configuración COM/DLL entre sistemas administrativos e impresoras fiscales, revisión operativa de reportes Z/X, libros de compras y ventas y orientación sobre obligaciones fiscales y aportes parafiscales.</p>
-                <div class="case-outcome">Resultado: Emisión fiscal estable y orden administrativo</div>
-              </article>
-
-              <article class="case-card" data-category="ventas">
-                <div class="case-meta">
-                  <span class="case-area">Ventas</span>
-                  <span class="case-year">Comercial</span>
-                </div>
-                <h3>Suministro de Equipos POS, Redes, Repuestos e Insumos Fiscales</h3>
-                <p>Venta consultiva de computadoras, equipos de red (routers/XPON), puntos de venta, periféricos, insumos fiscales y componentes electrónicos ajustados a cada operación.</p>
-                <div class="case-outcome">Resultado: Equipamiento compatible y respaldado por soporte técnico</div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04 // Ecosistema & Contacto -->
-      <section id="sec-contacto" class="doc-section" data-scene="4" data-scene-label="05 // Canales & Alcance">
-        <div class="container">
-          <div class="section-card">
-            <div class="section-head">
-              <div class="section-code">04 // Canales de Atención</div>
-              <h2>Ecosistema de trabajo y contacto directo</h2>
-            </div>
-
-            <div class="eco-grid">
-              <div class="eco-box">
-                <h3>Herramientas y Plataformas de Trabajo</h3>
-                <div class="eco-tags">
-                  <span class="chip orange">Gisin3 / Sistemas D3xD</span>
-                  <span class="chip">MySQL / Esquemas SQL</span>
-                  <span class="chip">Excel / Google Sheets</span>
-                  <span class="chip">Apps Script & Drive</span>
-                  <span class="chip">Esquemáticos & Boardviews</span>
-                  <span class="chip">Soporte Remoto & Campo</span>
-                </div>
-                <p style="font-size: 0.9rem; color: var(--text-secondary);">
-                  Atención presencial en taller y comercios, soporte remoto inmediato y proyectos de automatización
-                  de inventarios ejecutados en conjunto con empresas amigas.
-                </p>
-              </div>
-
-              <div class="eco-box">
-                <h3>Contacto Oficial — SOPORTE C.R.J, C.A.</h3>
-                <ul class="contact-list">
-                  <li>
-                    <span class="c-label">Teléfono / WhatsApp</span>
-                    <span class="c-val"><a href="tel:04129020243">0412-902-0243</a></span>
-                  </li>
-                  <li>
-                    <span class="c-label">Sitio Web</span>
-                    <span class="c-val"><a href="https://www.soportecrj.com" target="_blank" rel="noopener">https://www.soportecrj.com</a></span>
-                  </li>
-                  <li>
-                    <span class="c-label">GitHub</span>
-                    <span class="c-val"><a href="https://github.com/SOPORTECRJ" target="_blank" rel="noopener">https://github.com/SOPORTECRJ</a></span>
-                  </li>
-                  <li>
-                    <span class="c-label">Correo Electrónico</span>
-                    <span class="c-val"><a href="mailto:SOPORTECRJ@GMAIL.COM">SOPORTECRJ@GMAIL.COM</a></span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="doc-footer">
-      SOPORTE C.R.J, C.A. · Fundada en 2015 · 0412-902-0243 · Microsoldadura, Cursos Gisin3/D3xD, Inventarios Automatizados, Consultoría Fiscal/Parafiscal y Ventas
-    </footer>
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="https://www.soportecrj.com/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Tienda Principal</a>
+        <a href="https://www.soportecrj.com/preorden.php" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-medium transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Servicio RMA
+        </a>
+        <a href="https://wa.me/584129020243" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-semibold">
+          <span>+58 412-9020243</span>
+        </a>
+      </div>
+    </div>
   </div>
 
-  <div class="scroll-hud" aria-hidden="true">
-    <span class="dot"></span>
-    <span id="hudText">01 // Identidad PCB & Hardware</span>
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Quick Mobile Action -->
+        <div class="flex items-center justify-between">
+          <a href="#inicio" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-slate-900 flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+              CRJ
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xl font-extrabold tracking-tight text-slate-900">Soporte<span class="text-blue-600">CRJ</span></span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">C.A.</span>
+              </div>
+              <p class="text-[11px] text-slate-500 leading-none">Soluciones Tecnológicas y Consultoría</p>
+            </div>
+          </a>
+
+          <!-- Mobile WhatsApp CTA -->
+          <a href="https://wa.me/584129020243?text=Hola%20SoporteCRJ%2C%20quisiera%20informaci%C3%B3n%20sobre%20consultor%C3%ADa." target="_blank" rel="noopener" class="lg:hidden inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Global Search Bar (Filtra servicios y checklist) -->
+        <div class="flex-1 max-w-xl">
+          <div class="relative">
+            <input
+              id="globalSearch"
+              type="text"
+              placeholder="Buscar servicio, módulo ERP D3xD, fiscal, inventario, BIOS, RMA..."
+              class="w-full pl-10 pr-20 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 hover:text-slate-800 bg-slate-200/80 px-2 py-0.5 rounded-lg">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation & Rate Pill -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3">
+          <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
+            <a href="#consultoria" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">Consultoría</a>
+            <a href="#cotizador" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">Cotizador</a>
+            <a href="#checklist" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">Checklist</a>
+          </nav>
+
+          <!-- Exchange Rate Quick Control -->
+          <div class="flex items-center gap-1.5 bg-blue-50 border border-blue-200 rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] font-semibold text-blue-800">Tasa Bs/$:</span>
+            <input
+              id="headerRateInput"
+              type="number"
+              step="0.01"
+              min="1"
+              value="64.50"
+              aria-label="Tasa de cambio en Bolívares por Dólar"
+              class="w-16 text-xs font-bold text-slate-900 bg-white border border-blue-200 rounded-lg px-1.5 py-0.5 text-right focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <a href="https://wa.me/584129020243?text=Hola%20SoporteCRJ%2C%20necesito%20asesor%C3%ADa%20t%C3%A9cnica%20o%20consultor%C3%ADa." target="_blank" rel="noopener" class="hidden lg:inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>0412-9020243</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner & 4 Core Pillars (Estilo soportecrj.com) -->
+  <section id="inicio" class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-sky-300 text-xs font-semibold">
+            <span>Portafolio Consultivo &amp; Control Operativo</span>
+            <span>•</span>
+            <span>Desde 2015</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Consultoría Integral, ERP <span class="text-sky-400">D3xD / Gisin3</span> e Ingeniería Tecnológica
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Optimizamos la operación administrativa, fiscal, parafiscal y tecnológica de comercios, restaurantes y empresas. Coordinamos desarrollos a medida junto a nuestra <strong class="text-white">empresa filial</strong> y automatizaciones de inventario con <strong class="text-white">empresas aliadas</strong>.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="#consultoria" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-lg shadow-blue-950/50 transition-all">
+              <span>Ver Planes de Consultoría</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#cotizador" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm px-5 py-3 rounded-xl transition-all">
+              <span>Cotizar Proyecto</span>
+            </a>
+            <a href="#checklist" class="inline-flex items-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 font-semibold text-sm px-4 py-3 rounded-xl transition-all">
+              <span>Checklist Operativo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Pillars Grid (Extendiendo los 3 pilares clásicos de soportecrj.com + Consultoría) -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-4 hover:border-sky-400/40 transition-colors">
+            <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-sky-400 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h2 class="font-bold text-sm text-white">Sistemas de Facturación y Control de Inventarios</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Implementación y soporte Gisin3 / Sistemas D3xD, impresoras fiscales COM/DLL, comanderos y tienda virtual.</p>
+          </div>
+
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-4 hover:border-sky-400/40 transition-colors">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h2 class="font-bold text-sm text-white">Consultoría Fiscal, Parafiscal y Procesos</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Auditoría de inventarios, pasarelas de pago/Cashea, cumplimiento tributario y automatizaciones con aliados y filial.</p>
+          </div>
+
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-4 hover:border-sky-400/40 transition-colors">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+            </div>
+            <h2 class="font-bold text-sm text-white">Equipos, Redes y Suministros</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Infraestructura de redes, racks sin bucles, UPS, CCTV, routers empresariales y puntos de venta.</p>
+          </div>
+
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-4 hover:border-sky-400/40 transition-colors">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h2 class="font-bold text-sm text-white">Reparación y Microsoldadura</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Laboratorio electrónico nivel componente, detección térmica, programación BIOS y gestión RMA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+
+    <!-- SECTION 1: Catálogo de Planes y Servicios de Consultoría -->
+    <section id="consultoria" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Catálogo de Servicios Consultivos</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Planes y Servicios de Consultoría</h2>
+          <p class="text-sm text-slate-600 mt-1">Selecciona un paquete base para precargarlo en el cotizador o personalizarlo según el tamaño de tu operación.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="planFilterBar">
+          <button type="button" data-filter="all" class="plan-filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm transition-colors">Todos</button>
+          <button type="button" data-filter="diagnostico" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">Diagnóstico</button>
+          <button type="button" data-filter="iguala" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">Iguala Mensual</button>
+          <button type="button" data-filter="implementacion" class="plan-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">Implementación / Hitos</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid (Estilo Tarjetas de Producto soportecrj.com) -->
+      <div id="plansGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- How We Implement Strip (Fases de Implementación resumidas) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Metodología de Implementación SoporteCRJ</h3>
+            <p class="text-xs text-slate-500">Flujo estructurado desde el diagnóstico hasta la capacitación del personal y entrega formal.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+            Alianza Filial (Desarrollo) + Aliados (Automatización)
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h4 class="font-bold text-sm text-slate-900">Levantamiento y Auditoría</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Inspección de inventarios físicos vs. Gisin3/D3xD, puntos de venta, medios de pago y estatus fiscal/parafiscal.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h4 class="font-bold text-sm text-slate-900">Propuesta y Coordinación</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Definición de entregables por hitos y articulación técnica con la empresa filial y aliados de automatización.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h4 class="font-bold text-sm text-slate-900">Respaldo y Ejecución</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Backup previo de bases de datos MySQL, parametrización de ERP, pasarelas de pago y flujos operativos.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+              <h4 class="font-bold text-sm text-slate-900">Capacitación y Cierre</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Entrenamiento práctico a caja y administración, validación en vivo e informe técnico de cierre.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Cotizador Rápido & Modal/Panel de Solicitud WhatsApp (Estilo Completar Pedido soportecrj.com) -->
+    <section id="cotizador" class="scroll-mt-24">
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Simulador Comercial</span>
+            <h2 class="text-xl font-extrabold">Cotizador de Consultoría y Solicitud por WhatsApp</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+            <span>Tasa aplicada:</span>
+            <strong id="quoteRateDisplay" class="text-sky-300">64.50 Bs./USD</strong>
+          </div>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Configuration Form -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="quoteModalidad" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Modalidad de Consultoría</label>
+                <select id="quoteModalidad" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="diagnostico" data-base="120">Diagnóstico y Auditoría Integral ($120 base)</option>
+                  <option value="iguala" data-base="180">Iguala Mensual Fiscal / Operativa ($180/mes base)</option>
+                  <option value="hitos" data-base="250">Implementación por Hitos / Tienda &amp; ERP ($250 base)</option>
+                  <option value="inventario" data-base="150">Auditoría de Inventarios + Capacitación D3xD ($150 base)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="quoteSize" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Tamaño de la Operación</label>
+                <select id="quoteSize" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="1.0">1 Caja / Comercio Básico (x1.0)</option>
+                  <option value="1.35">Multi-caja / Comercio Mediano (x1.35)</option>
+                  <option value="1.75">Restaurante / Multi-sucursal / Alto SKU (x1.75)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Additional Modules Checkboxes -->
+            <div>
+              <span class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">Alcances Complementarios (Opcional)</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                  <input type="checkbox" class="quote-addon mt-0.5 rounded text-blue-600 focus:ring-blue-500" data-price="60" data-label="Sincronización Tienda Virtual MySQL (w_products/w_pedidos)" />
+                  <div class="text-xs">
+                    <span class="font-semibold text-slate-800 block">Tienda Virtual MySQL</span>
+                    <span class="text-slate-500">Tablas w_products, w_departa, w_pedidos (+$60)</span>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                  <input type="checkbox" class="quote-addon mt-0.5 rounded text-blue-600 focus:ring-blue-500" data-price="45" data-label="Configuración Pasarelas de Pago y Cashea" />
+                  <div class="text-xs">
+                    <span class="font-semibold text-slate-800 block">Pasarelas de Pago &amp; Cashea</span>
+                    <span class="text-slate-500">Flujo POS, divisas, Bs. y crédito (+$45)</span>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                  <input type="checkbox" class="quote-addon mt-0.5 rounded text-blue-600 focus:ring-blue-500" data-price="75" data-label="Levantamiento para Desarrollo Filial / Automatización Aliados" />
+                  <div class="text-xs">
+                    <span class="font-semibold text-slate-800 block">Desarrollo Filial / Automatización</span>
+                    <span class="text-slate-500">Especificación y enlace con aliados (+$75)</span>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                  <input type="checkbox" class="quote-addon mt-0.5 rounded text-blue-600 focus:ring-blue-500" data-price="50" data-label="Calendario y Revisión Fiscal / Parafiscal" />
+                  <div class="text-xs">
+                    <span class="font-semibold text-slate-800 block">Revisión Fiscal y Parafiscal</span>
+                    <span class="text-slate-500">IVA, ISLR, IGTF, IVSS, FAOV, INCES (+$50)</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Client Data & Payment Method (Estilo Checkout soportecrj.com) -->
+            <div class="pt-2 border-t border-slate-200 space-y-4">
+              <h3 class="text-sm font-bold text-slate-900">Datos del Cliente para Enviar Cotización</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="clientName" class="block text-xs font-semibold text-slate-600 mb-1">Nombre / Contacto *</label>
+                  <input id="clientName" type="text" placeholder="Ej. Carlos Pérez" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div>
+                  <label for="clientCompany" class="block text-xs font-semibold text-slate-600 mb-1">Empresa / Comercio</label>
+                  <input id="clientCompany" type="text" placeholder="Ej. Inversiones XYZ, C.A." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div>
+                  <label for="clientPhone" class="block text-xs font-semibold text-slate-600 mb-1">Teléfono WhatsApp</label>
+                  <input id="clientPhone" type="tel" placeholder="Ej. 0414-1234567" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                <div>
+                  <label for="paymentMethod" class="block text-xs font-semibold text-slate-600 mb-1">Método de Pago Preferido</label>
+                  <select id="paymentMethod" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="Efectivo (Divisas)">Efectivo (Divisas USD)</option>
+                    <option value="Zelle">Zelle</option>
+                    <option value="Pago Móvil">Pago Móvil (Bs.)</option>
+                    <option value="Transferencia">Transferencia Bancaria (Bs.)</option>
+                    <option value="Cashea">Cashea</option>
+                  </select>
+                </div>
+
+                <label class="flex items-center gap-2.5 p-3 mt-4 sm:mt-5 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">
+                  <input id="casheaToggle" type="checkbox" class="rounded text-amber-600 focus:ring-amber-500" />
+                  <span class="text-xs font-semibold text-amber-900">Pagar con Cashea</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Order / Quote Summary Card (Estilo Resumen de Pedido soportecrj.com) -->
+          <div class="lg:col-span-5">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between h-full space-y-5">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                  <h3 class="font-extrabold text-slate-900 text-base">Resumen de Cotización</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800">SoporteCRJ</span>
+                </div>
+
+                <div id="quoteBreakdown" class="space-y-2.5 text-sm">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <div class="border-t border-slate-200 pt-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-lg font-extrabold text-slate-900 pt-1">
+                    <span>Total Estimado (USD):</span>
+                    <span id="quoteTotalUsd" class="text-blue-700">$120.00</span>
+                  </div>
+                  <div class="flex items-center justify-between text-sm font-bold text-slate-700 bg-white px-3 py-2 rounded-xl border border-slate-200">
+                    <span>Equivalente en Bs.:</span>
+                    <span id="quoteTotalBs" class="text-slate-900">Bs. 7.740,00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-2">
+                <button id="sendWhatsappQuoteBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md shadow-green-600/20 transition-all">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                  <span>Enviar Cotización al WhatsApp</span>
+                </button>
+                <button id="copyQuoteBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs py-2.5 px-4 rounded-xl transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                  <span>Copiar Texto de Cotización</span>
+                </button>
+                <p class="text-[11px] text-slate-500 text-center leading-snug">
+                  Contacto oficial único: <strong>+58 412-9020243</strong> · Sujeto a levantamiento técnico en sitio o remoto.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Checklist Operativo y de Implementación Interactivo -->
+    <section id="checklist" class="scroll-mt-24 space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Control Interno &amp; Ejecución en Cliente</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Checklist Operativo y de Consultoría</h2>
+            <p class="text-sm text-slate-600 mt-1">Verifica cada área clave de SoporteCRJ. El progreso se guarda automáticamente en este navegador.</p>
+          </div>
+
+          <!-- Progress Counter & Actions -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2 text-right">
+              <span class="text-[11px] font-semibold text-slate-500 block">Progreso General</span>
+              <span id="checklistStatsText" class="text-sm font-extrabold text-slate-900">0 / 0 completados (0%)</span>
+            </div>
+            <button id="copyChecklistBtn" type="button" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              <span>Copiar Reporte</span>
+            </button>
+            <button id="resetChecklistBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-300 hover:border-rose-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition-colors">
+              <span>Reiniciar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+          <div id="checklistProgressBar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Area Filter Tabs -->
+        <div class="flex flex-wrap gap-2 pt-1" id="checklistAreaFilters">
+          <button type="button" data-area="all" class="area-filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-colors">Todas las Áreas</button>
+          <button type="button" data-area="consultoria" class="area-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Consultoría Fiscal y Procesos</button>
+          <button type="button" data-area="implementacion" class="area-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Fases de Implementación</button>
+          <button type="button" data-area="erp" class="area-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">ERP Gisin3 / D3xD</button>
+          <button type="button" data-area="digital" class="area-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Digital &amp; Cotizador</button>
+          <button type="button" data-area="laboratorio" class="area-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Microsoldadura</button>
+          <button type="button" data-area="infraestructura" class="area-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Redes, UPS y CCTV</button>
+        </div>
+      </div>
+
+      <!-- Checklist Cards Grid -->
+      <div id="checklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification (No alert/confirm) -->
+  <div id="toastBanner" class="fixed bottom-20 right-4 sm:right-6 z-50 transform translate-y-6 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Acción realizada correctamente</span>
   </div>
 
+  <!-- Confirmation Bar for Reset (Replaces window.confirm) -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900">¿Reiniciar todo el checklist?</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">Se desmarcarán todas las tareas completadas para iniciar una nueva auditoría o jornada operativa.</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">Cancelar</button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition-colors">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button (Estilo soportecrj.com) -->
+  <a
+    href="https://wa.me/584129020243?text=Hola%20SoporteCRJ%2C%20quisiera%20consultar%20un%20servicio."
+    target="_blank"
+    rel="noopener"
+    aria-label="Contactar a SoporteCRJ por WhatsApp"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg shadow-green-900/30 hover:scale-105 transition-all"
+  >
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline">WhatsApp SoporteCRJ</span>
+  </a>
+
+  <!-- Footer (Estilo soportecrj.com) -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-base">CRJ</div>
+            <span class="text-lg font-extrabold text-white">SOPORTE C.R.J, C.A.</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Desde 2015 brindando soluciones integrales en sistemas administrativos Gisin3 / Sistemas D3xD, infraestructura tecnológica, laboratorio de microsoldadura y consultoría empresarial.
+          </p>
+          <p class="text-xs text-slate-400">
+            <strong class="text-slate-200">Ubicación:</strong> Caracas · La Florida, Venezuela.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider">Servicios y Ecosistema</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li>• Consultoría Fiscal, Parafiscal y Contable</li>
+            <li>• Auditoría y Organización de Inventarios</li>
+            <li>• Sistemas ERP Gisin3 / Sistemas D3xD</li>
+            <li>• Desarrollos a medida (Empresa Filial)</li>
+            <li>• Automatización de Inventarios (Aliados)</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider">Métodos de Pago</h4>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Pago Móvil</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Transferencia</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Efectivo (Divisas)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Zelle</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300">Cashea</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed pt-1">
+            Cotizaciones referenciales en USD con cálculo automático en Bolívares (Bs.) según tasa vigente.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider">Contacto Directo</h4>
+          <p class="text-xs text-slate-400">Horario de atención: <strong class="text-slate-200">Lun - Dom 8am - 10pm</strong></p>
+          <a href="https://wa.me/584129020243" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors">
+            <span>WhatsApp: +58 412-9020243</span>
+          </a>
+          <div class="pt-1 flex gap-3 text-xs">
+            <a href="https://www.soportecrj.com/" target="_blank" rel="noopener" class="text-sky-400 hover:underline">soportecrj.com</a>
+            <span class="text-slate-600">|</span>
+            <a href="https://github.com/SOPORTECRJ" target="_blank" rel="noopener" class="text-sky-400 hover:underline">GitHub SOPORTECRJ</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>© 2015 - 2026 SOPORTE C.R.J, C.A. Todos los derechos reservados.</p>
+        <p>Contacto único oficial: 0412-9020243</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
   <script>
-    (function () {
-      const scenes = Array.from(document.querySelectorAll('.scene-layer'));
-      const trackedSections = Array.from(document.querySelectorAll('[data-scene]'));
-      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-      const hudText = document.getElementById('hudText');
-      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
-      const caseCards = Array.from(document.querySelectorAll('.case-card'));
+    // =========================================================================
+    // DATA: Planes de Consultoría (Estilo tarjetas de producto soportecrj.com)
+    // =========================================================================
+    const CONSULTING_PLANS = [
+      {
+        id: 'plan-diagnostico',
+        category: 'diagnostico',
+        badge: 'Diagnóstico Puntual',
+        badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
+        modalidadValue: 'diagnostico',
+        title: 'Diagnóstico y Auditoría Integral',
+        priceUsd: 120,
+        unit: 'Pago único por alcance',
+        description: 'Evaluación completa de inventarios físicos vs. Gisin3/D3xD, revisión de puntos de venta, medios de pago y estatus fiscal/parafiscal.',
+        deliverables: [
+          'Informe técnico y administrativo de hallazgos',
+          'Conciliación inicial de diferencias de inventario',
+          'Plan de acción priorizado por riesgo operativo'
+        ]
+      },
+      {
+        id: 'plan-iguala',
+        category: 'iguala',
+        badge: 'Iguala Mensual',
+        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        modalidadValue: 'iguala',
+        title: 'Iguala Mensual Fiscal y Operativa',
+        priceUsd: 180,
+        unit: 'Mensualidad recurrente',
+        description: 'Acompañamiento continuo en calendario tributario/parafiscal, revisión de estructuras de costos, márgenes y control periódico en D3xD.',
+        deliverables: [
+          'Control de IVA, ISLR, IGTF, IVSS, FAOV e INCES',
+          'Auditoría periódica de márgenes y recetas',
+          'Soporte consultivo prioritario por WhatsApp'
+        ]
+      },
+      {
+        id: 'plan-hitos',
+        category: 'implementacion',
+        badge: 'Proyecto por Hitos',
+        badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        modalidadValue: 'hitos',
+        title: 'Implementación ERP, Web y Pasarelas',
+        priceUsd: 250,
+        unit: 'Por etapas / entregables',
+        description: 'Configuración de pasarelas de pago y Cashea, sincronización de tienda virtual MySQL y coordinación de desarrollos con filial y aliados.',
+        deliverables: [
+          'Tablas MySQL (w_products, w_departa, w_pedidos)',
+          'Flujo POS, divisas, Bs. y crédito Cashea',
+          'Enlace técnico con empresa filial y aliados'
+        ]
+      },
+      {
+        id: 'plan-inventario',
+        category: 'implementacion',
+        badge: 'Inventarios & Capacitación',
+        badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+        modalidadValue: 'inventario',
+        title: 'Organización de Inventarios + D3xD',
+        priceUsd: 150,
+        unit: 'Por jornada / proyecto',
+        description: 'Depuración de catálogo, estandarización de SKU, carga masiva desde Excel y entrenamiento práctico al personal de caja y almacén.',
+        deliverables: [
+          'Plantillas de auditoría y conteo físico',
+          'Parametrización de departamentos y precios',
+          'Capacitación presencial o remota al equipo'
+        ]
+      }
+    ];
 
-      // Filtrado interactivo de casos
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          filterButtons.forEach((b) => b.classList.remove('is-selected'));
-          btn.classList.add('is-selected');
+    // =========================================================================
+    // DATA: Checklist Operativo y de Consultoría (SOPORTE C.R.J, C.A.)
+    // =========================================================================
+    const CHECKLIST_SECTIONS = [
+      {
+        id: 'sec-consultoria',
+        area: 'consultoria',
+        title: '1. Consultoría Fiscal, Parafiscal, Contable y Comercial',
+        subtitle: 'Cumplimiento tributario, costos, pasarelas de pago y alianzas',
+        badge: 'Consultoría',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        items: [
+          { id: 'c1', text: 'Monitorear calendario tributario y parafiscal (IVA, ISLR, retenciones, IGTF, IVSS, FAOV, INCES, LOCTI).' },
+          { id: 'c2', text: 'Auditar estructuras de costos, márgenes, recetas/productos compuestos en D3xD y conciliación física vs. sistema.' },
+          { id: 'c3', text: 'Verificar operatividad de puntos de venta, pasarelas de pago en divisas/Bs. y modalidad Cashea.' },
+          { id: 'c4', text: 'Coordinar requerimientos de programación con la empresa filial y automatizaciones de inventario con empresas aliadas.' },
+          { id: 'c5', text: 'Actualizar disponibilidad y precios de routers (TP-Link, Cudy, Mercusys, D-Link), impresoras térmicas y repuestos.' }
+        ]
+      },
+      {
+        id: 'sec-implementacion',
+        area: 'implementacion',
+        title: '2. Fases de Cotización e Implementación de Consultoría',
+        subtitle: 'Flujo estándar desde el levantamiento hasta el cierre con el cliente',
+        badge: 'Implementación',
+        badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+        items: [
+          { id: 'i1', text: 'Realizar levantamiento inicial de requerimientos (fiscal/parafiscal, inventarios Gisin3/D3xD y medios de pago).' },
+          { id: 'i2', text: 'Emitir cotización formal por alcance (Diagnóstico, Iguala Mensual o Proyecto por Hitos) en USD y equivalente en Bs.' },
+          { id: 'i3', text: 'Ejecutar respaldo preventivo de bases de datos MySQL y configuraciones críticas antes de intervenir producción.' },
+          { id: 'i4', text: 'Aplicar parametrizaciones, flujos de cobro e integraciones con filial/aliados de forma controlada.' },
+          { id: 'i5', text: 'Capacitar al personal de caja/administración y entregar informe formal de cierre y recomendaciones.' }
+        ]
+      },
+      {
+        id: 'sec-erp',
+        area: 'erp',
+        title: '3. Sistemas ERP (Gisin3 / Sistemas D3xD) y Bases de Datos',
+        subtitle: 'Sincronización tienda virtual, impresoras fiscales y respaldos',
+        badge: 'ERP & MySQL',
+        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        items: [
+          { id: 'e1', text: 'Verificar integridad de tablas MySQL tienda virtual (w_products, w_departa, w_customers, w_pedidos, w_sealers).' },
+          { id: 'e2', text: 'Validar comunicación COM/DLL con impresoras fiscales, comandero en cocina (80mm) y estabilidad de red POS.' },
+          { id: 'e3', text: 'Ejecutar respaldos periódicos de bases de datos MySQL de clientes activos y documentar incidencias.' },
+          { id: 'e4', text: 'Mantener actualizadas las guías de entrenamiento de caja/administración y plantillas de importación Excel.' }
+        ]
+      },
+      {
+        id: 'sec-digital',
+        area: 'digital',
+        title: '4. Presencia Digital y Automatización (GitHub & Workspace)',
+        subtitle: 'soportecrj.com, cotizador Apps Script, tasas y flujo RMA',
+        badge: 'Web & Apps Script',
+        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+        items: [
+          { id: 'd1', text: 'Verificar publicación de GitHub Pages (SOPORTECRJ) y dominio soportecrj.com con año 2015 y contacto 0412-9020243.' },
+          { id: 'd2', text: 'Confirmar indexación en Google Search Console y ficha actualizada en Google Business.' },
+          { id: 'd3', text: 'Validar lectura de Google Apps Script en Drive de proveedores y actualización de tasa_bcv y tasa_binance.' },
+          { id: 'd4', text: 'Revisar cálculo de precios del cotizador (margen 30%, recargo Cashea +10%, comisión técnica 20%).' },
+          { id: 'd5', text: 'Comprobar recepción y notificación del formulario RMA (preorden.php) en soportecrj.com.' }
+        ]
+      },
+      {
+        id: 'sec-laboratorio',
+        area: 'laboratorio',
+        title: '5. Laboratorio de Microsoldadura y Reparación Electrónica',
+        subtitle: 'Equipamiento de diagnóstico, BIOS y banco de placas donantes',
+        badge: 'Laboratorio',
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+        items: [
+          { id: 'l1', text: 'Verificar microscopio trinocular, fuente de laboratorio, multímetro, estación de calor/cautín y stock de alcohol absoluto.' },
+          { id: 'l2', text: 'Comprobar programador, adaptadores y respaldo organizado de archivos BIOS (.bin) funcionales por modelo.' },
+          { id: 'l3', text: 'Actualizar inventario de placas donantes (Samsung, Dell Latitude, HP Victus/EliteBook, Lenovo IdeaPad, etc.).' }
+        ]
+      },
+      {
+        id: 'sec-infraestructura',
+        area: 'infraestructura',
+        title: '6. Infraestructura en Sitio (Redes, Energía y CCTV)',
+        subtitle: 'Topología de red, respaldo UPS, grabación y reportes post-visita',
+        badge: 'Infraestructura',
+        badgeClass: 'bg-slate-100 text-slate-700 border-slate-300',
+        items: [
+          { id: 'f1', text: 'Inspeccionar racks de comunicaciones para descartar bucles, etiquetar cableado estructurado y validar Wi-Fi.' },
+          { id: 'f2', text: 'Medir autonomía y estado de baterías en UPS de cajas registradoras, servidores, racks y CCTV.' },
+          { id: 'f3', text: 'Confirmar grabación continua, salud de discos duros en DVRs/NVRs y acceso remoto operativo.' },
+          { id: 'f4', text: 'Emitir informe técnico post-visita con hallazgos, correcciones aplicadas y recomendaciones.' }
+        ]
+      }
+    ];
 
-          caseCards.forEach((card) => {
-            const category = card.getAttribute('data-category');
-            const show = filter === 'all' || category === filter;
-            card.classList.toggle('is-hidden', !show);
-          });
+    // =========================================================================
+    // STATE & DOM REFERENCES
+    // =========================================================================
+    const STORAGE_KEY_CHECKLIST = 'soportecrj_checklist_v1';
+    const STORAGE_KEY_RATE = 'soportecrj_rate_v1';
+
+    let checkedItems = {};
+    let currentPlanFilter = 'all';
+    let currentAreaFilter = 'all';
+    let currentSearchTerm = '';
+
+    const headerRateInput = document.getElementById('headerRateInput');
+    const quoteRateDisplay = document.getElementById('quoteRateDisplay');
+    const plansGrid = document.getElementById('plansGrid');
+    const globalSearch = document.getElementById('globalSearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    // Quote DOM
+    const quoteModalidad = document.getElementById('quoteModalidad');
+    const quoteSize = document.getElementById('quoteSize');
+    const quoteAddons = document.querySelectorAll('.quote-addon');
+    const casheaToggle = document.getElementById('casheaToggle');
+    const paymentMethod = document.getElementById('paymentMethod');
+    const clientName = document.getElementById('clientName');
+    const clientCompany = document.getElementById('clientCompany');
+    const clientPhone = document.getElementById('clientPhone');
+
+    const quoteBreakdown = document.getElementById('quoteBreakdown');
+    const quoteTotalUsd = document.getElementById('quoteTotalUsd');
+    const quoteTotalBs = document.getElementById('quoteTotalBs');
+
+    // Checklist DOM
+    const checklistGrid = document.getElementById('checklistGrid');
+    const checklistStatsText = document.getElementById('checklistStatsText');
+    const checklistProgressBar = document.getElementById('checklistProgressBar');
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getExchangeRate() {
+      const val = parseFloat(headerRateInput.value);
+      return isNaN(val) || val <= 0 ? 64.50 : val;
+    }
+
+    function formatUsd(amount) {
+      return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatBs(amount) {
+      return 'Bs. ' + amount.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // RENDER: CONSULTING PLANS (Estilo Tarjetas de Catálogo soportecrj.com)
+    // =========================================================================
+    function renderPlans() {
+      const rate = getExchangeRate();
+      const search = currentSearchTerm.toLowerCase();
+
+      const filtered = CONSULTING_PLANS.filter(plan => {
+        const matchesCat = currentPlanFilter === 'all' || plan.category === currentPlanFilter;
+        const matchesSearch = !search ||
+          plan.title.toLowerCase().includes(search) ||
+          plan.description.toLowerCase().includes(search) ||
+          plan.deliverables.some(d => d.toLowerCase().includes(search));
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        plansGrid.innerHTML = `
+          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">No se encontraron planes de consultoría con "${currentSearchTerm}".</p>
+            <button type="button" onclick="resetSearch()" class="mt-3 text-xs font-bold text-blue-600 hover:underline">Mostrar todos los planes</button>
+          </div>
+        `;
+        return;
+      }
+
+      plansGrid.innerHTML = filtered.map(plan => {
+        const bsPrice = plan.priceUsd * rate;
+        return `
+          <article class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between card-hover">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${plan.badgeColor}">
+                  ${plan.badge}
+                </span>
+                <span class="text-[11px] font-medium text-slate-400">${plan.unit}</span>
+              </div>
+
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug">${plan.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${plan.description}</p>
+
+              <ul class="space-y-1.5 pt-2 border-t border-slate-100">
+                ${plan.deliverables.map(item => `
+                  <li class="flex items-start gap-2 text-xs text-slate-700">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-slate-100 space-y-3">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs font-medium text-slate-500">Desde:</span>
+                  <span class="text-xl font-extrabold text-blue-700">${formatUsd(plan.priceUsd)}</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600 mt-0.5">
+                  <span>Ref. Bs.:</span>
+                  <span class="font-bold text-slate-800">${formatBs(bsPrice)}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="selectPlanForQuote('${plan.modalidadValue}')"
+                class="w-full inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs py-2.5 px-3 rounded-xl shadow-sm transition-colors"
+              >
+                <span>Cotizar este Plan</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.selectPlanForQuote = function(modalidadVal) {
+      quoteModalidad.value = modalidadVal;
+      updateQuoteCalculation();
+      document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+      showToast('Plan cargado en el cotizador');
+    };
+
+    window.resetSearch = function() {
+      currentSearchTerm = '';
+      globalSearch.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderPlans();
+      renderChecklist();
+    };
+
+    // =========================================================================
+    // QUOTE CALCULATOR & WHATSAPP GENERATOR
+    // =========================================================================
+    function getQuoteState() {
+      const rate = getExchangeRate();
+      const selectedOption = quoteModalidad.options[quoteModalidad.selectedIndex];
+      const basePrice = parseFloat(selectedOption.dataset.base) || 120;
+      const modalidadLabel = selectedOption.text.split('(')[0].trim();
+
+      const sizeMultiplier = parseFloat(quoteSize.value) || 1.0;
+      const sizeLabel = quoteSize.options[quoteSize.selectedIndex].text.split('(')[0].trim();
+
+      const scaledBase = basePrice * sizeMultiplier;
+
+      const selectedAddons = [];
+      let addonsTotal = 0;
+      quoteAddons.forEach(cb => {
+        if (cb.checked) {
+          const p = parseFloat(cb.dataset.price) || 0;
+          addonsTotal += p;
+          selectedAddons.push({ label: cb.dataset.label, price: p });
+        }
+      });
+
+      const subtotalUsd = scaledBase + addonsTotal;
+      const isCashea = casheaToggle.checked;
+      const casheaFeeUsd = isCashea ? subtotalUsd * 0.10 : 0;
+      const totalUsd = subtotalUsd + casheaFeeUsd;
+      const totalBs = totalUsd * rate;
+
+      return {
+        rate,
+        modalidadLabel,
+        sizeLabel,
+        scaledBase,
+        selectedAddons,
+        subtotalUsd,
+        isCashea,
+        casheaFeeUsd,
+        totalUsd,
+        totalBs
+      };
+    }
+
+    function updateQuoteCalculation() {
+      const state = getQuoteState();
+      quoteRateDisplay.textContent = `${state.rate.toFixed(2)} Bs./USD`;
+
+      // Si Cashea está activo, se distribuye silenciosamente en la línea base visual
+      const displayBase = state.isCashea ? state.scaledBase * 1.10 : state.scaledBase;
+
+      let breakdownHtml = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="font-semibold text-slate-800 block">${state.modalidadLabel}</span>
+            <span class="text-xs text-slate-500">Escala: ${state.sizeLabel}</span>
+          </div>
+          <span class="font-bold text-slate-800 shrink-0">${formatUsd(displayBase)}</span>
+        </div>
+      `;
+
+      state.selectedAddons.forEach(addon => {
+        const displayAddonPrice = state.isCashea ? addon.price * 1.10 : addon.price;
+        breakdownHtml += `
+          <div class="flex items-start justify-between gap-2 text-xs text-slate-600">
+            <span>+ ${addon.label}</span>
+            <span class="font-semibold text-slate-800 shrink-0">${formatUsd(displayAddonPrice)}</span>
+          </div>
+        `;
+      });
+
+      quoteBreakdown.innerHTML = breakdownHtml;
+      quoteTotalUsd.textContent = formatUsd(state.totalUsd);
+      quoteTotalBs.textContent = formatBs(state.totalBs);
+    }
+
+    function buildWhatsappQuoteText() {
+      const state = getQuoteState();
+      const name = clientName.value.trim() || 'No especificado';
+      const company = clientCompany.value.trim() || 'No especificada';
+      const phone = clientPhone.value.trim() || 'No especificado';
+      const payMethod = paymentMethod.value;
+
+      const addonsText = state.selectedAddons.length > 0
+        ? state.selectedAddons.map(a => {
+            const p = state.isCashea ? a.price * 1.10 : a.price;
+            return `  • ${a.label} (${formatUsd(p)})`;
+          }).join('\n')
+        : '  • Ninguno';
+
+      return [
+        `*SOLICITUD DE CONSULTORÍA - SOPORTECRJ*`,
+        `------------------------------------`,
+        `*Cliente:* ${name}`,
+        `*Empresa:* ${company}`,
+        `*Teléfono:* ${phone}`,
+        `*Modalidad:* ${state.modalidadLabel}`,
+        `*Operación:* ${state.sizeLabel}`,
+        `*Alcances adicionales:*`,
+        addonsText,
+        `*Método de pago:* ${payMethod}`,
+        `------------------------------------`,
+        `*Total Estimado USD:* ${formatUsd(state.totalUsd)}`,
+        `*Equivalente en Bs.:* ${formatBs(state.totalBs)} (Tasa: ${state.rate.toFixed(2)})`,
+        `------------------------------------`,
+        `Enviado desde el portal de Consultoría SoporteCRJ.`
+      ].join('\n');
+    }
+
+    // =========================================================================
+    // CHECKLIST LOGIC & PERSISTENCE
+    // =========================================================================
+    function loadStateFromStorage() {
+      try {
+        const savedChecklist = localStorage.getItem(STORAGE_KEY_CHECKLIST);
+        if (savedChecklist) {
+          checkedItems = JSON.parse(savedChecklist);
+        }
+        const savedRate = localStorage.getItem(STORAGE_KEY_RATE);
+        if (savedRate && !isNaN(parseFloat(savedRate))) {
+          headerRateInput.value = parseFloat(savedRate).toFixed(2);
+        }
+      } catch (e) {
+        checkedItems = {};
+      }
+    }
+
+    function saveChecklistToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checkedItems));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function updateChecklistStats() {
+      let total = 0;
+      let completed = 0;
+      CHECKLIST_SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          total++;
+          if (checkedItems[item.id]) completed++;
+        });
+      });
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      checklistStatsText.textContent = `${completed} / ${total} completados (${pct}%)`;
+      checklistProgressBar.style.width = `${pct}%`;
+    }
+
+    function renderChecklist() {
+      const search = currentSearchTerm.toLowerCase();
+
+      const filteredSections = CHECKLIST_SECTIONS
+        .filter(sec => currentAreaFilter === 'all' || sec.area === currentAreaFilter)
+        .map(sec => {
+          const matchingItems = sec.items.filter(item =>
+            !search ||
+            item.text.toLowerCase().includes(search) ||
+            sec.title.toLowerCase().includes(search)
+          );
+          return { ...sec, items: matchingItems };
+        })
+        .filter(sec => sec.items.length > 0);
+
+      if (filteredSections.length === 0) {
+        checklistGrid.innerHTML = `
+          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">No hay ítems del checklist que coincidan con "${currentSearchTerm}".</p>
+            <button type="button" onclick="resetSearch()" class="mt-3 text-xs font-bold text-blue-600 hover:underline">Restablecer búsqueda</button>
+          </div>
+        `;
+        updateChecklistStats();
+        return;
+      }
+
+      checklistGrid.innerHTML = filteredSections.map(sec => {
+        const secTotal = sec.items.length;
+        const secDone = sec.items.filter(i => checkedItems[i.id]).length;
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${sec.badgeClass}">
+                      ${sec.badge}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-400">${secDone}/${secTotal}</span>
+                  </div>
+                  <h3 class="text-base font-extrabold text-slate-900">${sec.title}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${sec.subtitle}</p>
+                </div>
+              </div>
+
+              <ul class="space-y-2.5">
+                ${sec.items.map(item => {
+                  const isChecked = !!checkedItems[item.id];
+                  return `
+                    <li>
+                      <label class="flex items-start gap-3 p-2.5 rounded-xl border transition-all cursor-pointer ${isChecked ? 'bg-emerald-50/60 border-emerald-200/80' : 'bg-slate-50/70 border-slate-200/70 hover:bg-slate-100/80'}">
+                        <input
+                          type="checkbox"
+                          data-item-id="${item.id}"
+                          ${isChecked ? 'checked' : ''}
+                          class="checklist-checkbox mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer shrink-0"
+                        />
+                        <span class="text-xs sm:text-[13px] leading-relaxed ${isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">
+                          ${item.text}
+                        </span>
+                      </label>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Attach listeners to checkboxes
+      document.querySelectorAll('.checklist-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.itemId;
+          checkedItems[id] = e.target.checked;
+          saveChecklistToStorage();
+          renderChecklist();
         });
       });
 
-      // Actualización de escena de fondo y paralaje en scroll
-      function updateScrollScenes() {
-        const scrollY = window.scrollY || window.pageYOffset || 0;
-        const viewportCenter = scrollY + window.innerHeight * 0.42;
+      updateChecklistStats();
+    }
 
-        let activeSection = trackedSections[0];
-        for (const sec of trackedSections) {
-          if (sec.offsetTop <= viewportCenter) {
-            activeSection = sec;
-          }
-        }
+    function buildChecklistReportText() {
+      const lines = [
+        `*REPORTE OPERATIVO Y CONSULTORÍA - SOPORTE C.R.J, C.A.*`,
+        `Fecha: ${new Date().toLocaleDateString('es-VE')}`,
+        `------------------------------------`
+      ];
 
-        const activeSceneId = activeSection ? activeSection.getAttribute('data-scene') : '0';
-        const activeLabel = activeSection ? activeSection.getAttribute('data-scene-label') : '';
-
-        scenes.forEach((layer, idx) => {
-          const isCurrent = String(idx) === activeSceneId;
-          layer.classList.toggle('is-active', isCurrent);
-
-          const speed = parseFloat(layer.getAttribute('data-speed') || '0.2');
-          const offsetY = -(scrollY * speed) % 140;
-          const offsetX = Math.sin(scrollY * 0.0025 + idx) * 14;
-          layer.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
+      CHECKLIST_SECTIONS.forEach(sec => {
+        lines.push(`\n*${sec.title}*`);
+        sec.items.forEach(item => {
+          const mark = checkedItems[item.id] ? '[X]' : '[ ]';
+          lines.push(`${mark} ${item.text}`);
         });
+      });
 
-        if (hudText && activeLabel) {
-          hudText.textContent = activeLabel;
-        }
+      return lines.join('\n');
+    }
 
-        const currentHref = activeSection && activeSection.id ? `#${activeSection.id}` : '';
-        navLinks.forEach((link) => {
-          const href = link.getAttribute('href');
-          const match =
-            href === currentHref ||
-            (currentHref === '#sec-hero' && href === '#sec-perfil');
-          link.classList.toggle('active-link', Boolean(match));
-        });
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    headerRateInput.addEventListener('input', () => {
+      const val = parseFloat(headerRateInput.value);
+      if (!isNaN(val) && val > 0) {
+        try {
+          localStorage.setItem(STORAGE_KEY_RATE, val.toString());
+        } catch (e) {}
       }
+      renderPlans();
+      updateQuoteCalculation();
+    });
 
-      let ticking = false;
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!ticking) {
-            window.requestAnimationFrame(() => {
-              updateScrollScenes();
-              ticking = false;
-            });
-            ticking = true;
-          }
-        },
-        { passive: true }
-      );
+    // Global Search
+    globalSearch.addEventListener('input', (e) => {
+      currentSearchTerm = e.target.value.trim();
+      if (currentSearchTerm.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+      }
+      renderPlans();
+      renderChecklist();
+    });
 
-      updateScrollScenes();
-    })();
+    clearSearchBtn.addEventListener('click', window.resetSearch);
+
+    // Plan Category Filter Buttons
+    document.querySelectorAll('.plan-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.plan-filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-blue-600', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.add('active', 'bg-blue-600', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        currentPlanFilter = btn.dataset.filter;
+        renderPlans();
+      });
+    });
+
+    // Quote Calculator Listeners
+    quoteModalidad.addEventListener('change', updateQuoteCalculation);
+    quoteSize.addEventListener('change', updateQuoteCalculation);
+    quoteAddons.forEach(cb => cb.addEventListener('change', updateQuoteCalculation));
+    casheaToggle.addEventListener('change', () => {
+      if (casheaToggle.checked) {
+        paymentMethod.value = 'Cashea';
+      }
+      updateQuoteCalculation();
+    });
+    paymentMethod.addEventListener('change', () => {
+      casheaToggle.checked = paymentMethod.value === 'Cashea';
+      updateQuoteCalculation();
+    });
+
+    document.getElementById('sendWhatsappQuoteBtn').addEventListener('click', () => {
+      const text = buildWhatsappQuoteText();
+      const url = `https://wa.me/584129020243?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('copyQuoteBtn').addEventListener('click', () => {
+      const text = buildWhatsappQuoteText();
+      copyTextToClipboard(text, 'Cotización copiada al portapapeles');
+    });
+
+    // Checklist Area Filter Buttons
+    document.querySelectorAll('.area-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.area-filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-slate-900', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.add('active', 'bg-slate-900', 'text-white');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        currentAreaFilter = btn.dataset.area;
+        renderChecklist();
+      });
+    });
+
+    document.getElementById('copyChecklistBtn').addEventListener('click', () => {
+      const report = buildChecklistReportText();
+      copyTextToClipboard(report, 'Reporte del checklist copiado');
+    });
+
+    // Reset Checklist Modal Flow
+    const resetConfirmModal = document.getElementById('resetConfirmModal');
+    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+      resetConfirmModal.classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetConfirmModal.classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      checkedItems = {};
+      saveChecklistToStorage();
+      renderChecklist();
+      resetConfirmModal.classList.add('hidden');
+      showToast('Checklist reiniciado');
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    loadStateFromStorage();
+    renderPlans();
+    updateQuoteCalculation();
+    renderChecklist();
   </script>
 </body>
 </html>
